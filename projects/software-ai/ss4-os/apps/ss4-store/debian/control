@@ -1,0 +1,12 @@
+Source: ss4-store
+Section: gnome
+Priority: optional
+Maintainer: Saksham Singla <saksham@ss4studios.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: ss4-store
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-gi, gir1.2-gtk-3.0, apt
+Description: Graphical software marketplace client for SS4 OS
+ Front-end package manager supporting Debian repository packages and Flatpaks.\n

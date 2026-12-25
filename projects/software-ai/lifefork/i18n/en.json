@@ -1,0 +1,36 @@
+{
+  "brand": {
+    "tagline": "Git for decisions · SS4 Studios"
+  },
+  "nav": {
+    "explore": "Explore",
+    "create": "Create",
+    "outcomes": "Outcomes",
+    "myCards": "My cards",
+    "method": "Method"
+  },
+  "explore": {
+    "title": "Explore Similar Decisions",
+    "subtitle": "Describe your situation to see how others in a similar position fared.",
+    "searchBtn": "Find Similar Cards",
+    "honestNotice": "Honest limits: These are individual stories from other people, not professional advice or proof that an option caused an outcome. Your situation differs in ways cards cannot capture.",
+    "smallSample": "Small sample (fewer than 10 cards): showing individual outcomes instead of a statistical interval.",
+    "lowConfidence": "Low confidence (fewer than 30 cards): treat these ranges as early stories only.",
+    "privacySuppressed": "Fewer than 3 cards matched this filter. Individual cards are hidden to protect contributor privacy."
+  },
+  "create": {
+    "title": "Record a Decision Card",
+    "subtitle": "Structured, anonymized, and under 3 minutes. Private by default."
+  },
+  "outcomes": {
+    "title": "Outcome Check-ins",
+    "subtitle": "Record what happened at 1 month, 1 year, and 5 years — whether things went well or badly."
+  },
+  "myCards": {
+    "title": "My Cards & Ownership",
+    "subtitle": "Manage your local and published cards, export JSON backups, or withdraw a card."
+  },
+  "method": {
+    "title": "Method, Privacy & Terms"
+  }
+}

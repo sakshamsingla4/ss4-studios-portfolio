@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SS4 Manga Reader
+Comment=Read manga and comics with right-to-left display
+Exec=ss4-manga
+Icon=ss4-manga
+Categories=Graphics;Viewer;
+Terminal=false\n

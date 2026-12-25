@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F1A" />
+  <meta name="description" content="LIFEFORK by SS4 Studios — Git for decisions. Record, fork, and compare real-life decisions and their outcomes." />
+  <title>LIFEFORK — Git for Decisions | SS4 Studios</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-logo" aria-hidden="true">LF</div>
+        <div>
+          <h1 class="brand-title">LIFEFORK</h1>
+          <span class="brand-sub" data-i18n="brand.tagline">Git for decisions · SS4 Studios</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="profile-btn" class="btn btn-sm" type="button" style="display:none;">Profile</button>
+        <button id="admin-btn" class="btn btn-sm btn-secondary" type="button" style="display:none;">Admin</button>
+        <button id="auth-btn" class="btn btn-sm" type="button" title="Google Sign-In">
+          <span id="auth-btn-label">Sign in</span>
+        </button>
+        <select id="lang-select" class="select" aria-label="Language" style="min-height:36px;width:auto;padding:0.25rem 0.5rem;">
+          <option value="en">EN</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main" tabindex="-1">
+    <div class="panel">
+      <p>Loading LIFEFORK...</p>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <span><strong>SS4 Studios</strong> · LIFEFORK v1.0</span>
+    <span>
+      <a href="#/method" data-nav="method">Method &amp; Privacy</a> ·
+      <a href="#/bias-report" data-nav="bias-report">Bias Report</a> ·
+      <a href="#/moderation" data-nav="moderation">Moderation</a>
+    </span>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button class="nav-item active" data-route="explore" type="button">
+      <span class="nav-icon" aria-hidden="true">⌖</span>
+      <span data-i18n="nav.explore">Explore</span>
+    </button>
+    <button class="nav-item" data-route="create" type="button">
+      <span class="nav-icon" aria-hidden="true">＋</span>
+      <span data-i18n="nav.create">Create</span>
+    </button>
+    <button class="nav-item" data-route="outcomes" type="button">
+      <span class="nav-icon" aria-hidden="true">◷</span>
+      <span data-i18n="nav.outcomes">Outcomes</span>
+    </button>
+    <button class="nav-item" data-route="my-cards" type="button">
+      <span class="nav-icon" aria-hidden="true">▤</span>
+      <span data-i18n="nav.myCards">My cards</span>
+    </button>
+    <button class="nav-item" data-route="method" type="button">
+      <span class="nav-icon" aria-hidden="true">ⓘ</span>
+      <span data-i18n="nav.method">Method</span>
+    </button>
+  </nav>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

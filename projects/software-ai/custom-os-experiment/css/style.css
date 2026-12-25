@@ -1,0 +1,836 @@
+/*
+ * SS4 Studios Custom OS (Sci-Fi Edition) Stylesheet
+ * 120Hz Hardware-Accelerated Glassmorphism & Holographic Theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+    --bg-dark: #030712;
+    --panel-bg: rgba(6, 14, 28, 0.78);
+    --panel-border: rgba(0, 243, 255, 0.35);
+    --panel-border-active: rgba(0, 243, 255, 0.95);
+    --accent: #00f3ff;
+    --accent-glow: rgba(0, 243, 255, 0.55);
+    --accent-dim: rgba(0, 243, 255, 0.15);
+    --secondary: #ffaa00;
+    --text-main: #e2f1f8;
+    --text-muted: #648299;
+    --font-display: 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-ui: 'Rajdhani', sans-serif;
+    --font-mono: 'Share Tech Mono', 'Courier New', monospace;
+}
+
+/* Theme Presets */
+body[data-theme="amber"] {
+    --accent: #ffaa00;
+    --accent-glow: rgba(255, 170, 0, 0.55);
+    --accent-dim: rgba(255, 170, 0, 0.15);
+    --panel-border: rgba(255, 170, 0, 0.35);
+    --panel-border-active: rgba(255, 170, 0, 0.95);
+}
+body[data-theme="matrix"] {
+    --accent: #00ff66;
+    --accent-glow: rgba(0, 255, 102, 0.55);
+    --accent-dim: rgba(0, 255, 102, 0.15);
+    --panel-border: rgba(0, 255, 102, 0.35);
+    --panel-border-active: rgba(0, 255, 102, 0.95);
+}
+body[data-theme="violet"] {
+    --accent: #bf40ff;
+    --accent-glow: rgba(191, 64, 255, 0.55);
+    --accent-dim: rgba(191, 64, 255, 0.15);
+    --panel-border: rgba(191, 64, 255, 0.35);
+    --panel-border-active: rgba(191, 64, 255, 0.95);
+}
+body[data-theme="crimson"] {
+    --accent: #ff2a4b;
+    --accent-glow: rgba(255, 42, 75, 0.55);
+    --accent-dim: rgba(255, 42, 75, 0.15);
+    --panel-border: rgba(255, 42, 75, 0.35);
+    --panel-border-active: rgba(255, 42, 75, 0.95);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    cursor: default;
+}
+
+/* Background Hardware Canvas */
+#bg-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Scanline Overlay */
+.scanline-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15) 0px,
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.6;
+}
+
+/* Desktop Space (Viewport for zero-g windows) */
+#desktop-space {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    overflow: hidden;
+    perspective: 1200px;
+}
+
+/* ----------------------------------------------------
+ * Top HUD Bar
+ * ---------------------------------------------------- */
+.top-hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 42px;
+    background: rgba(4, 9, 20, 0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--panel-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.hud-left, .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.hud-brand .logo-glyph {
+    font-size: 18px;
+    animation: pulseLogo 3s infinite ease-in-out;
+}
+
+@keyframes pulseLogo {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); filter: drop-shadow(0 0 8px var(--accent)); }
+}
+
+.hud-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: var(--accent-dim);
+    border: 1px solid var(--panel-border);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hud-badge .pulse-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--accent);
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.hud-time {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-main);
+    letter-spacing: 1px;
+}
+
+.hud-btn {
+    background: transparent;
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 2px;
+}
+
+.hud-btn:hover {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.hud-btn.muted {
+    color: #ff4444;
+    border-color: #ff4444;
+}
+
+/* ----------------------------------------------------
+ * Zero-Gravity Windows
+ * ---------------------------------------------------- */
+.ss4-window {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--panel-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7), 0 0 15px var(--accent-dim);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.2s ease;
+    will-change: transform;
+}
+
+.ss4-window.active {
+    border-color: var(--panel-border-active);
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.8), 0 0 25px var(--accent-glow);
+}
+
+.ss4-window.minimized {
+    display: none !important;
+}
+
+.ss4-window.closing {
+    opacity: 0;
+    transform: scale(0.9) !important;
+}
+
+/* Holographic Corner Accents */
+.ss4-win-corner-accent {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-color: var(--accent);
+    pointer-events: none;
+}
+.ss4-win-corner-accent.top-left { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+.ss4-win-corner-accent.top-right { top: -1px; right: -1px; border-top: 2px solid; border-right: 2px solid; }
+.ss4-win-corner-accent.btm-left { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
+.ss4-win-corner-accent.btm-right { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+
+/* Window Header */
+.ss4-win-header {
+    height: 34px;
+    background: rgba(6, 17, 34, 0.9);
+    border-bottom: 1px solid var(--panel-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    cursor: grab;
+    touch-action: none;
+}
+
+.ss4-win-header:active {
+    cursor: grabbing;
+}
+
+.ss4-win-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: var(--text-main);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ss4-win-icon {
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.ss4-win-coord {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    margin-left: 8px;
+}
+
+.ss4-win-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ss4-win-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    width: 22px;
+    height: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s ease;
+}
+
+.ss4-win-btn:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: var(--accent-dim);
+}
+
+.ss4-win-btn.close-btn:hover {
+    border-color: #ff3355;
+    background: rgba(255, 51, 85, 0.2);
+    color: #ff3355;
+}
+
+.ss4-win-btn.thrust-btn {
+    color: var(--secondary);
+    border-color: rgba(255, 170, 0, 0.3);
+}
+.ss4-win-btn.thrust-btn:hover {
+    color: #fff;
+    border-color: var(--secondary);
+    background: rgba(255, 170, 0, 0.25);
+    box-shadow: 0 0 8px rgba(255, 170, 0, 0.5);
+}
+
+/* Window Content Body */
+.ss4-win-body {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+    padding: 12px;
+    font-size: 13px;
+}
+
+/* ----------------------------------------------------
+ * SS4 Bottom Floating Dock
+ * ---------------------------------------------------- */
+.ss4-dock {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 56px;
+    background: rgba(4, 9, 20, 0.88);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    gap: 12px;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 15px var(--accent-dim);
+}
+
+.ss4-dock-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ss4-dock-item:hover {
+    transform: translateY(-6px) scale(1.1);
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+.dock-icon {
+    font-size: 18px;
+    color: var(--accent);
+}
+
+.dock-indicator {
+    position: absolute;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.dock-indicator.running {
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+}
+.dock-indicator.min {
+    background: var(--text-muted);
+    box-shadow: none;
+}
+
+/* ----------------------------------------------------
+ * SS4 Terminal App
+ * ---------------------------------------------------- */
+.terminal-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #c9e4ed;
+}
+
+.terminal-banner {
+    color: var(--accent);
+    margin-bottom: 10px;
+    line-height: 1.4;
+    border-bottom: 1px dashed var(--panel-border);
+    padding-bottom: 8px;
+}
+
+.terminal-output {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 4px;
+}
+
+.term-line {
+    word-break: break-all;
+}
+
+.term-result {
+    color: #9ab4c2;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.prompt-symbol {
+    color: var(--accent);
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+.terminal-prompt-line {
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 6px;
+}
+
+.terminal-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.hl { color: var(--accent); font-weight: bold; }
+.err { color: #ff3355; }
+
+/* ----------------------------------------------------
+ * SS4 Telemetry Monitor App
+ * ---------------------------------------------------- */
+.telemetry-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    height: 100%;
+}
+
+.telemetry-panel {
+    background: rgba(2, 6, 14, 0.6);
+    border: 1px solid var(--panel-border);
+    padding: 12px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--accent-dim);
+    padding-bottom: 4px;
+}
+
+.radar-display {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    margin: auto;
+    border: 1px solid var(--accent-dim);
+}
+
+.radar-status {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 8px;
+}
+
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.metric-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.metric-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    transition: width 0.3s ease;
+}
+
+/* ----------------------------------------------------
+ * SS4 Workspace App
+ * ---------------------------------------------------- */
+.workspace-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.workspace-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--panel-border);
+    padding-bottom: 8px;
+}
+
+.ws-tab {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.ws-tab.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.ws-run-btn {
+    margin-left: auto;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 12px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+}
+
+.ws-run-btn:hover {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.workspace-editor-wrap {
+    flex: 1;
+    margin-top: 8px;
+}
+
+.workspace-editor {
+    width: 100%;
+    height: 100%;
+    background: rgba(1, 4, 10, 0.85);
+    border: 1px solid var(--panel-border);
+    color: #9fe9ff;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 10px;
+    resize: none;
+    outline: none;
+    line-height: 1.5;
+}
+
+.workspace-console {
+    height: 55px;
+    background: #02050b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 6px 10px;
+    margin-top: 6px;
+    overflow-y: auto;
+}
+
+/* ----------------------------------------------------
+ * Physics & Gravity Deck App
+ * ---------------------------------------------------- */
+.deck-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.deck-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 50px;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.deck-row input[type="range"] {
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.deck-val {
+    color: var(--accent);
+    font-weight: bold;
+    text-align: right;
+}
+
+.deck-button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.deck-action-btn {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+}
+
+.deck-action-btn:hover {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* ----------------------------------------------------
+ * SS4 Cinematic Bootloader
+ * ---------------------------------------------------- */
+#boot-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #02040a;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease;
+}
+
+#boot-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.boot-card {
+    width: 620px;
+    max-width: 90vw;
+    background: rgba(6, 12, 22, 0.95);
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 40px var(--accent-glow);
+    padding: 24px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.boot-logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--panel-border);
+    padding-bottom: 14px;
+}
+
+.boot-logo-glyph {
+    font-size: 32px;
+    color: var(--accent);
+    text-shadow: 0 0 15px var(--accent);
+}
+
+.boot-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff;
+}
+
+.boot-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+}
+
+.boot-terminal-log {
+    height: 200px;
+    background: #010307;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #79a8be;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.boot-text-line {
+    animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-4px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.boot-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.boot-btn {
+    background: var(--accent);
+    border: none;
+    color: #000;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 10px 24px;
+    cursor: pointer;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px var(--accent-glow);
+    transition: all 0.2s ease;
+}
+
+.boot-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+.boot-btn.hidden {
+    display: none;
+}
+
+.boot-skip-link {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.boot-skip-link:hover {
+    color: var(--accent);
+}

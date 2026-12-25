@@ -1,0 +1,16 @@
+{
+  "name": "LIFEFORK — Git for Decisions",
+  "short_name": "LIFEFORK",
+  "description": "Free, open network of forkable Decision Cards by SS4 Studios.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B0F1A",
+  "theme_color": "#0B0F1A",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%230B0F1A'/><text x='96' y='122' font-size='84' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%233DE0FF'>LF</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

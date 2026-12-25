@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Story Video Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-video"></i> AI Story Video Generator</h1>
+                <p>Create amazing short story videos with AI-generated scripts and images</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <div class="input-card">
+                    <h2><i class="fas fa-magic"></i> Create Your Story</h2>
+                    <div class="input-group">
+                        <label for="storyPrompt">Story Prompt</label>
+                        <textarea 
+                            id="storyPrompt" 
+                            placeholder="e.g., Make a video of two boys that want to become doctors"
+                            rows="4"
+                        ></textarea>
+                    </div>
+                    <button id="generateBtn" class="generate-btn">
+                        <i class="fas fa-cog"></i>
+                        <span>Generate Story Video</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-card">
+                    <div class="loading-spinner"></div>
+                    <h3>Generating Your Story...</h3>
+                    <p id="loadingText">Creating script with AI...</p>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-grid">
+                    <!-- Script Section -->
+                    <div class="result-card">
+                        <h3><i class="fas fa-file-text"></i> Generated Script</h3>
+                        <div class="script-content" id="scriptContent"></div>
+                        <div class="card-actions">
+                            <button class="action-btn" id="downloadScriptBtn">
+                                <i class="fas fa-download"></i> Download Script
+                            </button>
+                            <button class="action-btn secondary" id="copyScriptBtn">
+                                <i class="fas fa-copy"></i> Copy Script
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Images Section -->
+                    <div class="result-card">
+                        <h3><i class="fas fa-images"></i> Generated Images</h3>
+                        <div class="images-grid" id="imagesGrid"></div>
+                        <div class="card-actions">
+                            <button class="action-btn" id="downloadImagesBtn">
+                                <i class="fas fa-download"></i> Download All Images
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructions Section -->
+                <div class="instructions-card">
+                    <h3><i class="fas fa-list-ol"></i> Next Steps</h3>
+                    <div class="instructions-grid">
+                        <div class="instruction-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4><i class="fas fa-microphone"></i> Convert Script to Voice</h4>
+                                <p>Use <strong>ElevenLabs</strong> to convert your script to natural-sounding voice:</p>
+                                <ul>
+                                    <li>Go to <a href="https://elevenlabs.io" target="_blank">ElevenLabs.io</a></li>
+                                    <li>Paste your script</li>
+                                    <li>Choose a voice</li>
+                                    <li>Generate and download the audio</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="instruction-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4><i class="fas fa-download"></i> Download Images</h4>
+                                <p>Download all generated images using the button above</p>
+                            </div>
+                        </div>
+
+                        <div class="instruction-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4><i class="fas fa-video"></i> Create Video</h4>
+                                <p>Use <strong>KineMaster</strong> or another video editor:</p>
+                                <ul>
+                                    <li>Import your images</li>
+                                    <li>Add the generated audio</li>
+                                    <li>Sync images with the narration</li>
+                                    <li>Add transitions and effects</li>
+                                    <li>Export your final video</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-section" id="errorSection" style="display: none;">
+                <div class="error-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Error</h3>
+                    <p id="errorMessage"></p>
+                    <button class="action-btn" onclick="location.reload()">
+                        <i class="fas fa-refresh"></i> Try Again
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="text/javascript" src="/eel.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=SS4 Studios OS
+Comment=SS4 Studios Zero-Gravity Operating System
+Exec=/usr/bin/ss4-os
+TryExec=/usr/bin/ss4-os
+Icon=/usr/share/ss4-os/assets/icon.png
+Type=Application
+DesktopNames=SS4-OS
+Keywords=scifi;zero-gravity;compositor;os;

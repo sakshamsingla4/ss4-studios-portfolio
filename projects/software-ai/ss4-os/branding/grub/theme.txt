@@ -1,0 +1,37 @@
+# SS4 OS GRUB Theme - Nexus Edition
+title-text: "SS4 OS (Nexus) - Select Boot Option"
+title-font: "Unifont Regular 16"
+title-color: "#00d4ff"
+message-font: "Unifont Regular 14"
+message-color: "#ffffff"
+terminal-font: "Unifont Regular 14"
+
+desktop-color: "#0a0e1a"
+desktop-image: "background.png"
+
++ boot_menu {
+    left = 25%
+    top = 35%
+    width = 50%
+    height = 40%
+    item_font = "Unifont Regular 14"
+    item_color = "#8b949e"
+    selected_item_color = "#00d4ff"
+    selected_item_pixmap_style = "select_*.png"
+    icon_height = 24
+    icon_width = 24
+    item_height = 32
+    item_padding = 4
+    item_spacing = 8
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 25%
+    top = 80%
+    width = 50%
+    height = 12
+    fg_color = "#7c3aed"
+    bg_color = "#16203a"
+    border_color = "#00d4ff"
+}\n

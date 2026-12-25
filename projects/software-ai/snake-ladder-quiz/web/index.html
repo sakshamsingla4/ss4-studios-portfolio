@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake & Ladder Quiz Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/eel/selenium.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Pre-game screen -->
+        <div id="pre-game" class="screen">
+            <h1>Snake & Ladder Quiz Game</h1>
+            <div id="player-setup">
+                <div class="form-group">
+                    <label for="num-players">Number of Players (2-4):</label>
+                    <select id="num-players">
+                        <option value="2">2 Players</option>
+                        <option value="3">3 Players</option>
+                        <option value="4">4 Players</option>
+                    </select>
+                </div>
+                <div id="player-forms"></div>
+                <button id="start-game" class="btn">Start Game</button>
+            </div>
+        </div>
+
+        <!-- Game screen (initially hidden) -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-container">
+                <div class="game-board" id="board"></div>
+                <div class="game-controls">
+                    <div id="dice" class="dice">🎲</div>
+                    <div id="current-player">Player 1's Turn</div>
+                    <div id="scoreboard"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Modal (initially hidden) -->
+        <div id="question-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="question-text">Question goes here</h2>
+                <div id="options-container"></div>
+                <button id="submit-answer" class="btn">Submit Answer</button>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SS4 Store
+Comment=Install applications and anime tools
+Exec=ss4-store
+Icon=ss4-store
+Categories=System;PackageManager;
+Terminal=false\n

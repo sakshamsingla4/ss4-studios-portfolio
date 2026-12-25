@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=SS4 Studios OS
+GenericName=Zero-Gravity Sci-Fi Operating System
+Comment=High-performance 120Hz Zero-Gravity Desktop Environment
+Exec=/usr/bin/ss4-os
+Icon=/usr/share/ss4-os/assets/icon.png
+Terminal=false
+Type=Application
+Categories=System;Utility;
+Keywords=zero-gravity;scifi;ss4;

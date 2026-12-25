@@ -1,0 +1,19 @@
+# AppArmor profile for SS4 Manga Reader
+#include <tunables/global>
+
+/usr/bin/ss4-manga {
+  #include <abstractions/base>
+  #include <abstractions/fonts>
+  #include <abstractions/freedesktop.org>
+  #include <abstractions/nameservice>
+  #include <abstractions/python>
+
+  /usr/bin/python3 ix,
+  /usr/lib/ss4-manga/** r,
+  owner @{HOME}/Manga/** r,
+  owner @{HOME}/Downloads/** r,
+  owner @{HOME}/.config/ss4-os/** rwk,
+
+  /dev/dri/** rw,
+  /tmp/** rwk,
+}\n

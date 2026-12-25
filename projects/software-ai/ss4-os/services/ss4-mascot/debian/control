@@ -1,0 +1,12 @@
+Source: ss4-mascot
+Section: misc
+Priority: optional
+Maintainer: Saksham Singla <saksham@ss4studios.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: ss4-mascot
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-gi, gir1.2-gtk-3.0, python3-psutil
+Description: Desktop anime mascot assistant companion for SS4 OS
+ Interactive desktop avatar with idle animations, system tips, and Realm-responsive outfits.\n

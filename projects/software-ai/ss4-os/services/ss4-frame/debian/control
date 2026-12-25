@@ -1,0 +1,12 @@
+Source: ss4-frame
+Section: web
+Priority: optional
+Maintainer: Saksham Singla <saksham@ss4studios.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: ss4-frame
+Architecture: all
+Depends: ${misc:Depends}
+Description: HTML/CSS/JS widget and HUD library for SS4 OS
+ Provides reusable reactive desktop widget components for the SS4 System Window.\n

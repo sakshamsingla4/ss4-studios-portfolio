@@ -1,0 +1,23 @@
+name: Validate LIFEFORK Card Submission
+
+on:
+  pull_request:
+    paths:
+      - 'cards/**'
+  push:
+    branches: [main]
+    paths:
+      - 'cards/**'
+
+jobs:
+  validate-and-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate cards and rebuild index.json
+        run: node scripts/build-index.mjs
+      - name: Run unit tests
+        run: node --test tests/*.test.mjs

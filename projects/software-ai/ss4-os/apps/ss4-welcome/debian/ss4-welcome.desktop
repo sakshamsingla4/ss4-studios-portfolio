@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome Tour
+Comment=Welcome tour and quick configuration for SS4 OS
+Exec=ss4-welcome
+Icon=ss4-welcome
+Categories=System;Utility;
+Terminal=false\n

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ss4-studios-local": {
+      "command": "python",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/ss4_mcp_server.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SS4 Studios OmniTool Sovereign Suite</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="text/javascript" src="/eel.js"></script>
+</head>
+<body class="theme-sovereign">
+  <!-- Custom Desktop Application Frame Header -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-insignia">
+        <svg width="26" height="26" viewBox="0 0 100 100" fill="none">
+          <polygon points="50,5 92,26 92,74 50,95 8,74 8,26" stroke="#00E5FF" stroke-width="7" fill="#101828" />
+          <polygon points="50,15 82,31 82,69 50,85 18,69 18,31" stroke="#FFD700" stroke-width="4" fill="none" />
+          <polygon points="32,42 42,28 50,42 58,28 68,42 50,46" fill="#FFD700" />
+          <text x="50" y="70" font-family="Segoe UI, Arial" font-size="28" font-weight="900" fill="#00E5FF" text-anchor="middle">SS4</text>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">SS4 STUDIOS <span class="gold-gradient">OMNITOOL</span></span>
+        <span class="brand-subtitle">SOVEREIGN SUITE &bull; ARCHITECT: SAKSHAM SINGLA</span>
+      </div>
+    </div>
+    
+    <div class="header-center">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span class="status-label">100% AIR-GAPPED &bull; LOCAL ONLY</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="header-tag">BUILD v1.0.0</div>
+    </div>
+  </header>
+
+  <!-- Main Workstation Layout -->
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-menu">
+        <button class="nav-item active" data-tab="tab-papertrail">
+          <div class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <div class="nav-text">
+            <span class="nav-title">PaperTrail Studio</span>
+            <span class="nav-desc">PDF & Document Suite</span>
+          </div>
+        </button>
+
+        <button class="nav-item" data-tab="tab-mediaforge">
+          <div class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+          </div>
+          <div class="nav-text">
+            <span class="nav-title">MediaForge</span>
+            <span class="nav-desc">Multimedia Converter</span>
+          </div>
+        </button>
+
+        <button class="nav-item" data-tab="tab-apex">
+          <div class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div class="nav-text">
+            <span class="nav-title">Apex Vault</span>
+            <span class="nav-desc">Encrypted Notes & Clips</span>
+          </div>
+        </button>
+
+        <button class="nav-item" data-tab="tab-devforge">
+          <div class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <div class="nav-text">
+            <span class="nav-title">DevForge Sandbox</span>
+            <span class="nav-desc">RegEx, SQL, JSON/YAML</span>
+          </div>
+        </button>
+
+        <button class="nav-item" data-tab="tab-telemetry">
+          <div class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+              <line x1="6" y1="6" x2="6.01" y2="6"></line>
+              <line x1="6" y1="18" x2="6.01" y2="18"></line>
+            </svg>
+          </div>
+          <div class="nav-text">
+            <span class="nav-title">System Telemetry</span>
+            <span class="nav-desc">Hardware & Serial Hub</span>
+          </div>
+        </button>
+
+        <button class="nav-item" data-tab="tab-plugins">
+          <div class="nav-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4m0 12v4M2 12h4m12 0h4m-3.5-6.5l-2.8 2.8m-7.4 7.4l-2.8 2.8m0-13l2.8 2.8m7.4 7.4l2.8 2.8"></path>
+              <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+            </svg>
+          </div>
+          <div class="nav-text">
+            <span class="nav-title">Plugin Manager</span>
+            <span class="nav-desc">Extensions & Hub</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="brand-signature">
+          <span class="sig-corp">&copy; SS4 Studios</span>
+          <span class="sig-auth">Architect: Saksham Singla</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-viewport">
+
+      <!-- ================= MODULE 1: PAPERTRAIL ================= -->
+      <section id="tab-papertrail" class="tab-panel active">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2>PaperTrail PDF & Document Studio</h2>
+            <p>100% offline document processor: merge, split, OCR text extraction, compression, password security, and watermarking.</p>
+          </div>
+          <div class="module-badge">MODULE 01</div>
+        </div>
+
+        <div class="sub-nav-tabs">
+          <button class="sub-tab active" data-sub="pt-merge">Merge PDFs</button>
+          <button class="sub-tab" data-sub="pt-split">Split & Extract</button>
+          <button class="sub-tab" data-sub="pt-ocr">OCR & Text Extractor</button>
+          <button class="sub-tab" data-sub="pt-compress">Compress PDF</button>
+          <button class="sub-tab" data-sub="pt-security">Security & Passwords</button>
+          <button class="sub-tab" data-sub="pt-watermark">Watermark Document</button>
+        </div>
+
+        <!-- Subtab: Merge -->
+        <div id="pt-merge" class="subtab-content active">
+          <div class="card glass">
+            <h3>Merge Multiple PDF Files</h3>
+            <p class="card-desc">Combine two or more PDF files into a single, ordered document with zero quality degradation.</p>
+            
+            <div class="form-group">
+              <label>Select PDF Files in Order:</label>
+              <div class="file-picker-row">
+                <button class="btn btn-secondary" onclick="PaperTrailUI.selectMergeFiles()">
+                  <span class="icon">📂</span> Add PDF Files...
+                </button>
+                <button class="btn btn-ghost" onclick="PaperTrailUI.clearMergeFiles()">Clear List</button>
+              </div>
+              <ul id="pt-merge-file-list" class="file-item-list empty-placeholder">
+                <li class="empty-msg">No files selected. Click "Add PDF Files..." to start.</li>
+              </ul>
+            </div>
+
+            <div class="form-group">
+              <label>Destination File:</label>
+              <div class="input-with-button">
+                <input type="text" id="pt-merge-output" placeholder="Choose where to save merged PDF..." readonly>
+                <button class="btn btn-secondary" onclick="PaperTrailUI.browseMergeOutput()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button class="btn btn-primary" onclick="PaperTrailUI.runMerge()">
+                <span class="icon">⚡</span> Execute PDF Merge
+              </button>
+            </div>
+            <div id="pt-merge-result" class="result-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Subtab: Split -->
+        <div id="pt-split" class="subtab-content">
+          <div class="card glass">
+            <h3>Split PDF Document</h3>
+            <p class="card-desc">Extract specific page numbers, custom ranges (e.g. 1-3, 5, 8-10), or split into individual single-page files.</p>
+
+            <div class="form-group">
+              <label>Select Source PDF File:</label>
+              <div class="input-with-button">
+                <input type="text" id="pt-split-source" placeholder="Select source PDF..." readonly>
+                <button class="btn btn-secondary" onclick="PaperTrailUI.browseSplitSource()">Browse...</button>
+              </div>
+              <div id="pt-split-metadata" class="meta-tag hidden"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Page Range Selection (Optional):</label>
+              <input type="text" id="pt-split-range" placeholder="e.g. 1-4, 7, 9-12 (Leave blank to split all pages individually)">
+              <span class="field-hint">Leave blank to extract every page as an independent PDF.</span>
+            </div>
+
+            <div class="form-group">
+              <label>Destination Directory:</label>
+              <div class="input-with-button">
+                <input type="text" id="pt-split-output-dir" placeholder="Select output folder..." readonly>
+                <button class="btn btn-secondary" onclick="PaperTrailUI.browseSplitOutputDir()">Choose Folder...</button>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button class="btn btn-primary" onclick="PaperTrailUI.runSplit()">
+                <span class="icon">✂️</span> Split PDF
+              </button>
+            </div>
+            <div id="pt-split-result" class="result-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Subtab: OCR & Text -->
+        <div id="pt-ocr" class="subtab-content">
+          <div class="card glass">
+            <h3>Text Extraction & OCR Scanned Document Reader</h3>
+            <p class="card-desc">Deep text extraction from digital PDFs with automatic OCR fallback for scanned imagery.</p>
+
+            <div class="form-group">
+              <label>Select PDF to Extract:</label>
+              <div class="input-with-button">
+                <input type="text" id="pt-ocr-source" placeholder="Select PDF file..." readonly>
+                <button class="btn btn-secondary" onclick="PaperTrailUI.browseOcrSource()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button class="btn btn-primary" onclick="PaperTrailUI.runOcrExtract()">
+                <span class="icon">🔍</span> Extract Text from Document
+              </button>
+            </div>
+
+            <div id="pt-ocr-output-wrap" class="hidden">
+              <div class="ocr-stats-row">
+                <div class="stat-badge">Scanned Pages: <span id="pt-ocr-pages">0</span></div>
+                <div class="stat-badge">Word Count: <span id="pt-ocr-words">0</span></div>
+                <div class="stat-badge">Characters: <span id="pt-ocr-chars">0</span></div>
+                <button class="btn btn-xs btn-secondary" onclick="PaperTrailUI.copyExtractedText()">Copy All Text</button>
+              </div>
+              <textarea id="pt-ocr-text-result" class="code-editor" rows="14" readonly></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab: Compress -->
+        <div id="pt-compress" class="subtab-content">
+          <div class="card glass">
+            <h3>Batch PDF Compression</h3>
+            <p class="card-desc">Optimize internal stream compression and strip redundant data structures offline.</p>
+
+            <div class="form-group">
+              <label>Select PDF to Compress:</label>
+              <div class="input-with-button">
+                <input type="text" id="pt-compress-source" placeholder="Select PDF..." readonly>
+                <button class="btn btn-secondary" onclick="PaperTrailUI.browseCompressSource()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Save Compressed PDF As:</label>
+              <div class="input-with-button">
+                <input type="text" id="pt-compress-output" placeholder="Destination path..." readonly>
+                <button class="btn btn-secondary" onclick="PaperTrailUI.browseCompressOutput()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button class="btn btn-primary" onclick="PaperTrailUI.runCompress()">
+                <span class="icon">🗜️</span> Compress Document
+              </button>
+            </div>
+            <div id="pt-compress-result" class="result-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Subtab: Security -->
+        <div id="pt-security" class="subtab-content">
+          <div class="grid-2col">
+            <div class="card glass">
+              <h3>Encrypt PDF with AES Password</h3>
+              <p class="card-desc">Lock document with 128/256-bit AES encryption.</p>
+              
+              <div class="form-group">
+                <label>Target PDF:</label>
+                <div class="input-with-button">
+                  <input type="text" id="pt-enc-source" readonly placeholder="Choose file...">
+                  <button class="btn btn-secondary" onclick="PaperTrailUI.browseEncSource()">Browse</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Set Passphrase:</label>
+                <input type="password" id="pt-enc-pass" placeholder="Enter secure password">
+              </div>
+              <div class="form-group">
+                <label>Output Path:</label>
+                <div class="input-with-button">
+                  <input type="text" id="pt-enc-output" readonly placeholder="Encrypted file destination...">
+                  <button class="btn btn-secondary" onclick="PaperTrailUI.browseEncOutput()">Browse</button>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="PaperTrailUI.runEncrypt()">🔒 Encrypt PDF</button>
+              <div id="pt-enc-result" class="result-box hidden"></div>
+            </div>
+
+            <div class="card glass">
+              <h3>Decrypt & Remove Protection</h3>
+              <p class="card-desc">Unlock a protected PDF with its password and export an unencrypted copy.</p>
+              
+              <div class="form-group">
+                <label>Protected PDF:</label>
+                <div class="input-with-button">
+                  <input type="text" id="pt-dec-source" readonly placeholder="Choose file...">
+                  <button class="btn btn-secondary" onclick="PaperTrailUI.browseDecSource()">Browse</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Current Passphrase:</label>
+                <input type="password" id="pt-dec-pass" placeholder="Enter existing password">
+              </div>
+              <div class="form-group">
+                <label>Output Path:</label>
+                <div class="input-with-button">
+                  <input type="text" id="pt-dec-output" readonly placeholder="Decrypted file destination...">
+                  <button class="btn btn-secondary" onclick="PaperTrailUI.browseDecOutput()">Browse</button>
+                </div>
+              </div>
+              <button class="btn btn-secondary" onclick="PaperTrailUI.runDecrypt()">🔓 Decrypt Document</button>
+              <div id="pt-dec-result" class="result-box hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab: Watermark -->
+        <div id="pt-watermark" class="subtab-content">
+          <div class="card glass">
+            <h3>Apply Sovereign Watermark Overlay</h3>
+            <p class="card-desc">Stamp high-visibility security watermarks across all document pages.</p>
+
+            <div class="form-group">
+              <label>Select PDF to Watermark:</label>
+              <div class="input-with-button">
+                <input type="text" id="pt-wm-source" placeholder="Select source PDF..." readonly>
+                <button class="btn btn-secondary" onclick="PaperTrailUI.browseWmSource()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="grid-3col">
+              <div class="form-group">
+                <label>Watermark Text:</label>
+                <input type="text" id="pt-wm-text" value="CONFIDENTIAL - SS4 STUDIOS">
+              </div>
+              <div class="form-group">
+                <label>Rotation Angle (&deg;):</label>
+                <select id="pt-wm-angle">
+                  <option value="45" selected>45&deg; Diagonal</option>
+                  <option value="0">0&deg; Horizontal</option>
+                  <option value="-45">-45&deg; Reverse Diagonal</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Opacity (0.1 to 0.8):</label>
+                <input type="range" id="pt-wm-opacity" min="0.1" max="0.8" step="0.05" value="0.35">
+                <span id="pt-wm-opacity-val" class="slider-val">35%</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Save Watermarked File As:</label>
+              <div class="input-with-button">
+                <input type="text" id="pt-wm-output" placeholder="Output path..." readonly>
+                <button class="btn btn-secondary" onclick="PaperTrailUI.browseWmOutput()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button class="btn btn-primary" onclick="PaperTrailUI.runWatermark()">
+                <span class="icon">🏷️</span> Apply Watermark
+              </button>
+            </div>
+            <div id="pt-wm-result" class="result-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 2: MEDIAFORGE ================= -->
+      <section id="tab-mediaforge" class="tab-panel">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2>MediaForge Multimedia Converter & Processor</h2>
+            <p>Local media processing: video compression, audio transcoding, GIF generation, and batch image resizing with bundled FFmpeg.</p>
+          </div>
+          <div class="module-badge">MODULE 02</div>
+        </div>
+
+        <div class="sub-nav-tabs">
+          <button class="sub-tab active" data-sub="mf-video">Video Compressor</button>
+          <button class="sub-tab" data-sub="mf-audio">Audio Converter</button>
+          <button class="sub-tab" data-sub="mf-gif">GIF Studio</button>
+          <button class="sub-tab" data-sub="mf-images">Batch Image Processor</button>
+        </div>
+
+        <!-- Subtab: Video Compressor -->
+        <div id="mf-video" class="subtab-content active">
+          <div class="card glass">
+            <h3>Heavy Video Compression</h3>
+            <p class="card-desc">Shrink video size using modern H.264 offline encoding without quality loss.</p>
+
+            <div class="form-group">
+              <label>Select Video File (MP4, MKV, WebM, MOV, AVI):</label>
+              <div class="input-with-button">
+                <input type="text" id="mf-vid-source" placeholder="Choose input video..." readonly>
+                <button class="btn btn-secondary" onclick="MediaForgeUI.browseVideoSource()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="grid-2col" style="margin-bottom: 12px;">
+              <div class="form-group">
+                <label>Speed & Encoding Engine:</label>
+                <select id="mf-vid-speed">
+                  <option value="auto" selected>⚡ Auto-Accelerate (GPU Hardware if available)</option>
+                  <option value="ultrafast">🚀 Lightning Fast (CPU Ultrafast — 10x Speed)</option>
+                  <option value="veryfast">⚡ Super Fast (CPU Veryfast — Recommended)</option>
+                  <option value="fast">🏎️ Fast (CPU Fast)</option>
+                  <option value="medium">🐢 Standard (CPU Medium — Slower)</option>
+                </select>
+                <div id="mf-vid-accel-badge" style="font-size: 0.76rem; color: #38BDF8; margin-top: 5px;">Checking hardware acceleration...</div>
+              </div>
+              <div class="form-group">
+                <label>Quality / CRF (Lower = Better):</label>
+                <select id="mf-vid-crf">
+                  <option value="23">High Quality (CRF 23)</option>
+                  <option value="28" selected>Balanced Compression (CRF 28)</option>
+                  <option value="32">Maximum Shrink (CRF 32)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2col">
+              <div class="form-group">
+                <label>Resolution Scaling:</label>
+                <select id="mf-vid-scale">
+                  <option value="original" selected>Keep Original Resolution</option>
+                  <option value="1920:-2">1080p FHD (1920w)</option>
+                  <option value="1280:-2">720p HD (1280w)</option>
+                  <option value="854:-2">480p SD (854w)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Audio Bitrate:</label>
+                <select id="mf-vid-audio">
+                  <option value="128k" selected>128 kbps (Standard)</option>
+                  <option value="96k">96 kbps (Compact)</option>
+                  <option value="192k">192 kbps (High Fidelity)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Save Compressed Video As:</label>
+              <div class="input-with-button">
+                <input type="text" id="mf-vid-output" placeholder="Choose destination..." readonly>
+                <button class="btn btn-secondary" onclick="MediaForgeUI.browseVideoOutput()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button class="btn btn-primary" onclick="MediaForgeUI.runVideoCompress()">
+                <span class="icon">🚀</span> Start Video Compression
+              </button>
+            </div>
+            <div id="mf-vid-result" class="result-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Subtab: Audio Converter -->
+        <div id="mf-audio" class="subtab-content">
+          <div class="card glass">
+            <h3>Audio Format Converter & Extractor</h3>
+            <p class="card-desc">Convert audio files or extract soundtracks from video clips into MP3, WAV, AAC, OGG, or FLAC.</p>
+
+            <div class="form-group">
+              <label>Select Audio or Video Input File:</label>
+              <div class="input-with-button">
+                <input type="text" id="mf-aud-source" placeholder="Choose input media file..." readonly>
+                <button class="btn btn-secondary" onclick="MediaForgeUI.browseAudioSource()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="grid-2col">
+              <div class="form-group">
+                <label>Target Format:</label>
+                <select id="mf-aud-format">
+                  <option value="mp3" selected>MP3 (MPEG Layer-3)</option>
+                  <option value="wav">WAV (Uncompressed PCM)</option>
+                  <option value="aac">AAC (Advanced Audio Coding)</option>
+                  <option value="ogg">OGG (Vorbis)</option>
+                  <option value="flac">FLAC (Free Lossless Audio)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Audio Bitrate:</label>
+                <select id="mf-aud-bitrate">
+                  <option value="320k">320 kbps (Audiophile)</option>
+                  <option value="192k" selected>192 kbps (High Quality)</option>
+                  <option value="128k">128 kbps (Standard)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Save Converted Audio As:</label>
+              <div class="input-with-button">
+                <input type="text" id="mf-aud-output" placeholder="Choose destination..." readonly>
+                <button class="btn btn-secondary" onclick="MediaForgeUI.browseAudioOutput()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button class="btn btn-primary" onclick="MediaForgeUI.runAudioConvert()">
+                <span class="icon">🎵</span> Convert Audio
+              </button>
+            </div>
+            <div id="mf-aud-result" class="result-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Subtab: GIF Studio -->
+        <div id="mf-gif" class="subtab-content">
+          <div class="card glass">
+            <h3>Animated GIF Studio</h3>
+            <p class="card-desc">Convert video segments into smooth, optimized animated GIFs with custom palettes.</p>
+
+            <div class="form-group">
+              <label>Select Source Video:</label>
+              <div class="input-with-button">
+                <input type="text" id="mf-gif-source" placeholder="Select video file..." readonly>
+                <button class="btn btn-secondary" onclick="MediaForgeUI.browseGifSource()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="grid-4col">
+              <div class="form-group">
+                <label>Start Timestamp:</label>
+                <input type="text" id="mf-gif-start" placeholder="e.g. 00:00:01">
+              </div>
+              <div class="form-group">
+                <label>Duration (Seconds):</label>
+                <input type="number" id="mf-gif-duration" value="5" min="1" max="60">
+              </div>
+              <div class="form-group">
+                <label>Frame Rate (FPS):</label>
+                <select id="mf-gif-fps">
+                  <option value="10">10 FPS (Compact)</option>
+                  <option value="15" selected>15 FPS (Smooth)</option>
+                  <option value="24">24 FPS (Cinematic)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Width (Pixels):</label>
+                <input type="number" id="mf-gif-width" value="480" step="40">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Save GIF As:</label>
+              <div class="input-with-button">
+                <input type="text" id="mf-gif-output" placeholder="Destination path for .gif..." readonly>
+                <button class="btn btn-secondary" onclick="MediaForgeUI.browseGifOutput()">Browse...</button>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button class="btn btn-primary" onclick="MediaForgeUI.runGifGenerate()">
+                <span class="icon">🎞️</span> Generate Animated GIF
+              </button>
+            </div>
+            <div id="mf-gif-result" class="result-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Subtab: Batch Image Processor -->
+        <div id="mf-images" class="subtab-content">
+          <div class="card glass">
+            <h3>Batch Image Processor & Privacy Sanitizer</h3>
+            <p class="card-desc">Batch convert image formats, resize, rotate, optimize, and strip sensitive EXIF GPS metadata offline.</p>
+
+            <div class="form-group">
+              <label>Select Images to Process:</label>
+              <div class="file-picker-row">
+                <button class="btn btn-secondary" onclick="MediaForgeUI.selectBatchImages()">
+                  <span class="icon">🖼️</span> Choose Images...
+                </button>
+                <button class="btn btn-ghost" onclick="MediaForgeUI.clearBatchImages()">Clear</button>
+              </div>
+              <ul id="mf-img-file-list" class="file-item-list empty-placeholder">
+                <li class="empty-msg">No images selected. Click "Choose Images..." to start.</li>
+              </ul>
+            </div>
+
+            <div class="grid-4col">
+              <div class="form-group">
+                <label>Output Format:</label>
+                <select id="mf-img-format">
+                  <option value="PNG" selected>PNG (Lossless)</option>
+                  <option value="JPEG">JPG / JPEG</option>
+                  <option value="WEBP">WebP (Modern Web)</option>
+                  <option value="BMP">BMP (Bitmap)</option>
+                  <option value="ICO">ICO (Windows Icon)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Resize Mode:</label>
+                <select id="mf-img-resize-mode">
+                  <option value="none" selected>No Resizing</option>
+                  <option value="percent">Percentage Scale (%)</option>
+                  <option value="fixed">Fixed Width (Keep Ratio)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Resize Value (Scale % or Width px):</label>
+                <input type="number" id="mf-img-resize-val" value="100">
+              </div>
+              <div class="form-group">
+                <label>Rotation:</label>
+                <select id="mf-img-rotate">
+                  <option value="0" selected>0&deg; (No rotation)</option>
+                  <option value="90">90&deg; Clockwise</option>
+                  <option value="180">180&deg;</option>
+                  <option value="270">270&deg; (90&deg; CCW)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2col">
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="mf-img-strip-exif" checked>
+                  <span>Strip EXIF & Location Metadata (Privacy Guard)</span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="mf-img-grayscale">
+                  <span>Convert to Grayscale (B&W)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Output Directory:</label>
+              <div class="input-with-button">
+                <input type="text" id="mf-img-output-dir" placeholder="Select destination folder..." readonly>
+                <button class="btn btn-secondary" onclick="MediaForgeUI.browseImageOutputDir()">Choose Folder...</button>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button class="btn btn-primary" onclick="MediaForgeUI.runBatchImages()">
+                <span class="icon">⚙️</span> Process Batch Images
+              </button>
+            </div>
+            <div id="mf-img-result" class="result-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 3: APEX SECURE VAULT ================= -->
+      <section id="tab-apex" class="tab-panel">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2>Apex Workspace & Secure Vault</h2>
+            <p>100% offline AES-256 encrypted notes vault, distraction-free markdown studio, and smart clipboard history.</p>
+          </div>
+          <div class="module-badge">MODULE 03</div>
+        </div>
+
+        <div class="sub-nav-tabs">
+          <button class="sub-tab active" data-sub="apex-notes">Encrypted Notes & Markdown</button>
+          <button class="sub-tab" data-sub="apex-clipboard">Smart Clipboard Tracker</button>
+        </div>
+
+        <!-- Subtab: Encrypted Notes & Markdown Studio -->
+        <div id="apex-notes" class="subtab-content active">
+          <!-- Locked Vault Overlay Banner -->
+          <div id="apex-vault-lock-screen" class="card glass vault-lock-panel">
+            <div class="vault-lock-icon">🔒</div>
+            <h3 id="apex-lock-title">Apex Secure Vault Locked</h3>
+            <p id="apex-lock-desc">Your vault is encrypted with AES-256-GCM. Enter your master passphrase to unlock.</p>
+            
+            <div class="vault-input-row">
+              <input type="password" id="apex-passphrase-input" placeholder="Enter master passphrase...">
+              <button class="btn btn-primary" id="apex-btn-unlock" onclick="ApexUI.unlockVault()">
+                Unlock Vault
+              </button>
+            </div>
+            <div id="apex-lock-status" class="status-msg"></div>
+          </div>
+
+          <!-- Unlocked Workspace Area -->
+          <div id="apex-unlocked-workspace" class="workspace-layout hidden">
+            <!-- Left: Notes Sidebar -->
+            <div class="notes-sidebar card glass">
+              <div class="notes-sidebar-header">
+                <span class="section-title">NOTES & SNIPPETS</span>
+                <button class="btn btn-xs btn-primary" onclick="ApexUI.newNote()">+ New Note</button>
+              </div>
+              <input type="text" id="apex-note-search" placeholder="Search notes..." oninput="ApexUI.filterNotes()">
+              <ul id="apex-note-list" class="note-list"></ul>
+              
+              <div class="vault-footer-actions">
+                <button class="btn btn-xs btn-danger" onclick="ApexUI.lockVault()">🔒 Lock Vault</button>
+              </div>
+            </div>
+
+            <!-- Right: Note Editor & Live Preview -->
+            <div class="note-editor-card card glass">
+              <div class="editor-header">
+                <input type="text" id="apex-editor-title" placeholder="Note Title...">
+                <div class="editor-meta">
+                  <span id="apex-word-count" class="badge">0 words</span>
+                  <span id="apex-read-time" class="badge">0 min read</span>
+                  <button class="btn btn-xs btn-ghost" onclick="ApexUI.toggleZenMode()">Zen Mode</button>
+                  <button class="btn btn-xs btn-danger" onclick="ApexUI.deleteCurrentNote()">Delete</button>
+                  <button class="btn btn-xs btn-primary" onclick="ApexUI.saveCurrentNote()">Save Note</button>
+                </div>
+              </div>
+
+              <div class="editor-body-split">
+                <textarea id="apex-editor-content" placeholder="Write markdown note here..." oninput="ApexUI.onContentChange()"></textarea>
+                <div id="apex-live-preview" class="markdown-preview"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab: Smart Clipboard Tracker -->
+        <div id="apex-clipboard" class="subtab-content">
+          <div class="card glass">
+            <div class="clipboard-header">
+              <div>
+                <h3>Smart Clipboard History Tracker</h3>
+                <p class="card-desc">Tracks your copied text snippets locally with instant copy and item pinning.</p>
+              </div>
+              <div class="clipboard-actions">
+                <button class="btn btn-secondary btn-sm" onclick="ApexUI.pollClipboardOnce()">🔄 Check Clipboard</button>
+                <button class="btn btn-ghost btn-sm" onclick="ApexUI.clearClipboard()">Clear Unpinned</button>
+              </div>
+            </div>
+
+            <div class="clipboard-list-wrap">
+              <ul id="apex-clipboard-list" class="clipboard-items-list">
+                <li class="empty-msg">No clipboard history tracked yet. Copy any text on your computer!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 4: DEVFORGE ================= -->
+      <section id="tab-devforge" class="tab-panel">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2>DevForge Code & Utility Sandbox</h2>
+            <p>Developer toolkit: Live RegEx matcher, JSON/YAML validator & converter, in-memory SQL sandbox, and snippet vault.</p>
+          </div>
+          <div class="module-badge">MODULE 04</div>
+        </div>
+
+        <div class="sub-nav-tabs">
+          <button class="sub-tab active" data-sub="df-regex">RegEx Tester</button>
+          <button class="sub-tab" data-sub="df-json-yaml">JSON & YAML Studio</button>
+          <button class="sub-tab" data-sub="df-sql">SQL In-Memory Sandbox</button>
+          <button class="sub-tab" data-sub="df-snippets">Snippet Vault</button>
+        </div>
+
+        <!-- Subtab: RegEx Tester -->
+        <div id="df-regex" class="subtab-content active">
+          <div class="card glass">
+            <h3>Live Regular Expression Engine</h3>
+            <p class="card-desc">Test patterns in real-time with group extraction and error diagnostics.</p>
+
+            <div class="regex-input-bar">
+              <span class="regex-slash">/</span>
+              <input type="text" id="df-regex-pattern" placeholder="e.g. ([a-zA-Z0-9_.+-]+)@([a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+)" oninput="DevForgeUI.runRegex()">
+              <span class="regex-slash">/</span>
+              <input type="text" id="df-regex-flags" value="gm" class="flags-input" oninput="DevForgeUI.runRegex()">
+            </div>
+
+            <div class="presets-row">
+              <span class="preset-label">Quick Patterns:</span>
+              <button class="preset-pill" onclick="DevForgeUI.setPattern('email')">Email</button>
+              <button class="preset-pill" onclick="DevForgeUI.setPattern('url')">URL</button>
+              <button class="preset-pill" onclick="DevForgeUI.setPattern('ipv4')">IPv4</button>
+              <button class="preset-pill" onclick="DevForgeUI.setPattern('phone')">Phone</button>
+              <button class="preset-pill" onclick="DevForgeUI.setPattern('uuid')">UUID</button>
+              <button class="preset-pill" onclick="DevForgeUI.setPattern('hex')">Hex Color</button>
+            </div>
+
+            <div class="form-group">
+              <label>Test Sample Text:</label>
+              <textarea id="df-regex-text" rows="7" placeholder="Paste test data here..." oninput="DevForgeUI.runRegex()">Contact us at saksham@ss4studios.local or support@omnitool.io for assistance.
+Server 1 IP is 192.168.1.105, secondary is 10.0.0.1.
+Visit https://ss4studios.com/omnitool for updates.</textarea>
+            </div>
+
+            <div class="regex-results-panel">
+              <div class="results-header">
+                <span>Match Count: <strong id="df-regex-count" class="highlight-cyan">0</strong></span>
+                <span id="df-regex-status" class="status-indicator">Ready</span>
+              </div>
+              <div id="df-regex-matches-list" class="matches-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab: JSON & YAML Studio -->
+        <div id="df-json-yaml" class="subtab-content">
+          <div class="card glass">
+            <div class="json-tools-bar">
+              <button class="btn btn-secondary btn-sm" onclick="DevForgeUI.formatJson(2)">Format JSON (2 spaces)</button>
+              <button class="btn btn-secondary btn-sm" onclick="DevForgeUI.formatJson(4)">Format JSON (4 spaces)</button>
+              <button class="btn btn-ghost btn-sm" onclick="DevForgeUI.minifyJson()">Minify JSON</button>
+              <div class="divider-v"></div>
+              <button class="btn btn-primary btn-sm" onclick="DevForgeUI.jsonToYaml()">JSON &rarr; YAML</button>
+              <button class="btn btn-primary btn-sm" onclick="DevForgeUI.yamlToJson()">YAML &rarr; JSON</button>
+              <button class="btn btn-ghost btn-sm" onclick="DevForgeUI.formatYaml()">Format YAML</button>
+            </div>
+
+            <div class="grid-2col">
+              <div class="form-group">
+                <label>Input (JSON or YAML):</label>
+                <textarea id="df-json-input" class="code-editor" rows="16" placeholder="Enter JSON or YAML here...">{
+  "application": "SS4 Studios OmniTool Sovereign Suite",
+  "architect": "Saksham Singla",
+  "offline_mode": true,
+  "modules": [
+    "PaperTrail",
+    "MediaForge",
+    "ApexVault",
+    "DevForge",
+    "SystemTelemetry"
+  ]
+}</textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Output / Validation Result:</label>
+                <textarea id="df-json-output" class="code-editor" rows="16" readonly placeholder="Output will appear here..."></textarea>
+                <div id="df-json-status" class="validation-badge">Ready</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab: SQL In-Memory Sandbox -->
+        <div id="df-sql" class="subtab-content">
+          <div class="card glass">
+            <div class="sql-top-row">
+              <div>
+                <h3>In-Memory SQLite Sandbox</h3>
+                <p class="card-desc">Execute queries against a preloaded relational database (`users`, `products`, `orders`).</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="DevForgeUI.resetSqlDb()">🔄 Reset Database</button>
+            </div>
+
+            <div class="form-group">
+              <div class="sql-shortcuts">
+                <span class="field-hint">Sample Queries:</span>
+                <button class="chip" onclick="DevForgeUI.setQuery('SELECT * FROM users;')">Users Table</button>
+                <button class="chip" onclick="DevForgeUI.setQuery('SELECT * FROM products ORDER BY price DESC;')">Products by Price</button>
+                <button class="chip" onclick="DevForgeUI.setQuery('SELECT o.id, u.name, p.name as product, o.quantity, o.total_amount FROM orders o JOIN users u ON o.user_id = u.id JOIN products p ON o.product_id = p.id;')">Join Orders & Users</button>
+              </div>
+              <textarea id="df-sql-query" class="code-editor sql-input" rows="4">SELECT u.name, u.role, p.name AS product, o.total_amount
+FROM orders o
+JOIN users u ON o.user_id = u.id
+JOIN products p ON o.product_id = p.id;</textarea>
+            </div>
+
+            <div class="action-bar">
+              <button class="btn btn-primary" onclick="DevForgeUI.executeSql()">
+                <span class="icon">▶</span> Execute Query
+              </button>
+              <span id="df-sql-time" class="exec-time"></span>
+            </div>
+
+            <div id="df-sql-table-wrap" class="data-table-wrap">
+              <div class="empty-msg">Run a query to inspect tabulated results.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab: Snippet Vault -->
+        <div id="df-snippets" class="subtab-content">
+          <div class="card glass">
+            <div class="snippet-header">
+              <h3>Searchable Snippet Vault</h3>
+              <button class="btn btn-primary btn-sm" onclick="DevForgeUI.openAddSnippetModal()">+ Add Snippet</button>
+            </div>
+            
+            <input type="text" id="df-snippet-search" placeholder="Search snippets by title, language or tags..." oninput="DevForgeUI.filterSnippets()">
+            <div id="df-snippet-grid" class="snippet-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 5: SYSTEM TELEMETRY ================= -->
+      <section id="tab-telemetry" class="tab-panel">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2>System Telemetry & Hardware Hub</h2>
+            <p>Live hardware performance monitoring, local network diagnostics, and COM serial port prototype logger.</p>
+          </div>
+          <div class="module-badge">MODULE 05</div>
+        </div>
+
+        <div class="sub-nav-tabs">
+          <button class="sub-tab active" data-sub="tel-perf">Performance Telemetry</button>
+          <button class="sub-tab" data-sub="tel-network">Network Diagnostics</button>
+          <button class="sub-tab" data-sub="tel-serial">Serial Hardware Terminal</button>
+        </div>
+
+        <!-- Subtab: Performance Telemetry -->
+        <div id="tel-perf" class="subtab-content active">
+          <div class="metrics-grid">
+            <!-- CPU Card -->
+            <div class="metric-card glass">
+              <div class="metric-header">
+                <span class="metric-title">CPU LOAD</span>
+                <span id="tel-cpu-percent" class="metric-val gold-gradient">0%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div id="tel-cpu-bar" class="progress-bar-fill gold-bar" style="width: 0%"></div>
+              </div>
+              <div class="metric-sub">
+                <span>Cores: <strong id="tel-cpu-cores">-</strong></span>
+                <span>Clock: <strong id="tel-cpu-freq">- MHz</strong></span>
+              </div>
+            </div>
+
+            <!-- RAM Card -->
+            <div class="metric-card glass">
+              <div class="metric-header">
+                <span class="metric-title">SYSTEM MEMORY</span>
+                <span id="tel-ram-percent" class="metric-val cyan-gradient">0%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div id="tel-ram-bar" class="progress-bar-fill cyan-bar" style="width: 0%"></div>
+              </div>
+              <div class="metric-sub">
+                <span>Used: <strong id="tel-ram-used">- GB</strong></span>
+                <span>Total: <strong id="tel-ram-total">- GB</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Disks Section -->
+          <div class="card glass mt-4">
+            <h3>Local Storage Volumes</h3>
+            <div id="tel-disks-container" class="disks-grid"></div>
+          </div>
+
+          <!-- Top Processes -->
+          <div class="card glass mt-4">
+            <h3>Active High-Consumption Processes</h3>
+            <div class="data-table-wrap">
+              <table class="sovereign-table">
+                <thead>
+                  <tr>
+                    <th>PID</th>
+                    <th>Process Name</th>
+                    <th>CPU %</th>
+                    <th>RAM %</th>
+                  </tr>
+                </thead>
+                <tbody id="tel-procs-body">
+                  <tr><td colspan="4" class="empty-msg">Fetching process metrics...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab: Network Diagnostics -->
+        <div id="tel-network" class="subtab-content">
+          <div class="grid-2col">
+            <!-- Ping Utility -->
+            <div class="card glass">
+              <h3>Local / Network Ping Diagnostic</h3>
+              <p class="card-desc">Ping any local gateway or IP to test connectivity & packet round-trip time.</p>
+              
+              <div class="form-group">
+                <label>Target Host or IP:</label>
+                <div class="input-with-button">
+                  <input type="text" id="tel-ping-target" value="127.0.0.1">
+                  <button class="btn btn-primary" onclick="TelemetryUI.runPing()">Ping</button>
+                </div>
+              </div>
+              <div id="tel-ping-result" class="result-box hidden"></div>
+            </div>
+
+            <!-- TCP Port Tester -->
+            <div class="card glass">
+              <h3>Port Availability Checker</h3>
+              <p class="card-desc">Scan whether a local server port (e.g. 80, 443, 3000, 8080) is listening.</p>
+              
+              <div class="grid-2col">
+                <div class="form-group">
+                  <label>Host:</label>
+                  <input type="text" id="tel-port-host" value="127.0.0.1">
+                </div>
+                <div class="form-group">
+                  <label>Port:</label>
+                  <input type="number" id="tel-port-num" value="8080">
+                </div>
+              </div>
+              <button class="btn btn-secondary" onclick="TelemetryUI.testPort()">Check Port Status</button>
+              <div id="tel-port-result" class="result-box hidden"></div>
+            </div>
+          </div>
+
+          <!-- Network Adapters -->
+          <div class="card glass mt-4">
+            <div class="network-header">
+              <h3>Network Adapters & Routing</h3>
+              <button class="btn btn-ghost btn-sm" onclick="TelemetryUI.refreshNetwork()">Refresh Adapters</button>
+            </div>
+            <div id="tel-adapters-list" class="adapters-grid"></div>
+          </div>
+        </div>
+
+        <!-- Subtab: Serial Hardware Terminal -->
+        <div id="tel-serial" class="subtab-content">
+          <div class="card glass">
+            <h3>Connected Hardware & COM Port Terminal</h3>
+            <p class="card-desc">Scan and communicate with Arduino, ESP32, Raspberry Pi Pico, and prototype hardware.</p>
+
+            <div class="serial-control-bar">
+              <div class="form-group no-margin">
+                <select id="tel-serial-ports">
+                  <option value="">Scan for ports...</option>
+                </select>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="TelemetryUI.scanPorts()">Scan Ports</button>
+              
+              <div class="form-group no-margin">
+                <select id="tel-serial-baud">
+                  <option value="9600">9600 Baud</option>
+                  <option value="57600">57600 Baud</option>
+                  <option value="115200" selected>115200 Baud</option>
+                </select>
+              </div>
+
+              <button class="btn btn-primary btn-sm" id="tel-btn-connect" onclick="TelemetryUI.toggleConnect()">Connect</button>
+            </div>
+
+            <div class="terminal-container mt-4">
+              <div class="terminal-logs" id="tel-serial-logs">
+                <div class="log-line text-muted">[System] Hardware terminal initialized. Select a port and connect.</div>
+              </div>
+              <div class="terminal-input-bar">
+                <input type="text" id="tel-serial-cmd" placeholder="Send serial command..." onkeydown="if(event.key==='Enter') TelemetryUI.sendSerial()">
+                <button class="btn btn-primary btn-sm" onclick="TelemetryUI.sendSerial()">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODULE 6: PLUGIN ARCHITECTURE & EXTENSION MANAGER ================= -->
+      <section id="tab-plugins" class="tab-panel">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <h2>Plugin Hub & Extension Marketplace</h2>
+            <p>100% offline modular add-ons. Download official or community plugin archives (.zip) from your website and load them instantly.</p>
+          </div>
+          <div class="module-badge">MODULE 06</div>
+        </div>
+
+        <!-- Guidance Banner for End Users Downloading From Website -->
+        <div class="card glass mb-4" style="border-left: 4px solid var(--accent-cyan); background: rgba(0, 229, 255, 0.05); margin-bottom: 18px;">
+          <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="font-size: 2rem; line-height: 1;">🌐</div>
+            <div style="flex: 1;">
+              <h4 style="margin: 0 0 4px 0; color: var(--accent-cyan); font-size: 1.05rem;">Extend OmniTool from Your Website</h4>
+              <p style="margin: 0 0 12px 0; font-size: 0.88rem; color: #CBD5E1; line-height: 1.45;">
+                Users can download any official <code>.zip</code> plugin package from your website. Click <strong>"Install Plugin (.zip)..."</strong> to choose the downloaded archive, or click <strong>"Open Plugins Folder"</strong> and extract it directly into the directory.
+              </p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-primary btn-sm" onclick="PluginsUI.installDialog()">
+                  <span class="icon">📦</span> Install Plugin (.zip)...
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="PluginsUI.openFolder()">
+                  <span class="icon">📂</span> Open Plugins Folder
+                </button>
+                <button class="btn btn-ghost btn-sm" onclick="PluginsUI.loadList()">
+                  <span class="icon">🔄</span> Refresh Plugins
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plugins List View -->
+        <div id="plugins-list-view">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="font-size: 1.1rem; color: #F8FAFC; margin: 0;">Installed Plugins & Modules</h3>
+            <span style="font-size: 0.82rem; color: #94A3B8;">Automatic offline discovery enabled</span>
+          </div>
+          <div id="plugins-grid" class="plugins-grid">
+            <!-- Dynamically populated via PluginsUI.loadList() -->
+          </div>
+        </div>
+
+        <!-- Active Plugin Runner Container -->
+        <div id="plugin-runner-container" class="card glass" style="display: none; margin-top: 10px;">
+          <div class="plugin-runner-bar">
+            <button class="btn btn-secondary btn-sm" onclick="PluginsUI.closePlugin()">
+              &larr; Back to Installed Plugins
+            </button>
+            <div class="plugin-runner-info">
+              <span id="plugin-runner-title" style="font-weight: 700; color: #F8FAFC; font-size: 1.05rem;">Plugin Runner</span>
+              <span id="plugin-runner-author" style="font-size: 0.8rem; color: #94A3B8; margin-left: 10px;"></span>
+            </div>
+          </div>
+          <div id="plugin-runner-content" style="padding-top: 15px;">
+            <!-- Active plugin HTML injected here -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Global Modal for Snippet Adding -->
+  <div id="modal-add-snippet" class="modal-backdrop hidden">
+    <div class="modal-box glass">
+      <div class="modal-header">
+        <h3>Add Developer Snippet</h3>
+        <button class="btn-close" onclick="DevForgeUI.closeAddSnippetModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Title:</label>
+          <input type="text" id="modal-snip-title" placeholder="e.g. Python Fast JSON parser">
+        </div>
+        <div class="form-group">
+          <label>Language:</label>
+          <select id="modal-snip-lang">
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="sql">SQL</option>
+            <option value="html">HTML/CSS</option>
+            <option value="rust">Rust</option>
+            <option value="cpp">C++</option>
+            <option value="bash">Bash / Shell</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tags (comma separated):</label>
+          <input type="text" id="modal-snip-tags" placeholder="e.g. json, perf, utility">
+        </div>
+        <div class="form-group">
+          <label>Code:</label>
+          <textarea id="modal-snip-code" class="code-editor" rows="8" placeholder="Paste code here..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="DevForgeUI.closeAddSnippetModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="DevForgeUI.saveSnippet()">Save Snippet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/papertrail.js"></script>
+  <script src="js/mediaforge.js"></script>
+  <script src="js/apex.js"></script>
+  <script src="js/devforge.js"></script>
+  <script src="js/telemetry.js"></script>
+  <script src="js/plugins.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

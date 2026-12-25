@@ -1,0 +1,32 @@
+---
+componentName: ss4
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 960px, 640px
+windowPlacement: center
+
+strings:
+    productName:         "SS4 OS"
+    shortProductName:    "SS4"
+    version:             "1.0.0"
+    shortVersion:        "1.0"
+    versionedName:       "SS4 OS 1.0 (Nexus)"
+    shortVersionedName:  "SS4 OS 1.0"
+    bootloaderEntryName: "SS4 OS"
+    productUrl:          "https://ss4studios.github.io"
+    supportUrl:          "https://ss4studios.github.io/support"
+    bugReportUrl:        "https://github.com/ss4studios/ss4-os/issues"
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+
+style:
+   SidebarBackground:    "#0a0e1a"
+   SidebarText:          "#00d4ff"
+   SidebarTextCurrent:   "#ffffff"
+   SidebarBackgroundCurrent: "#16203a"

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+if which plymouth-set-default-theme >/dev/null 2>&1; then
+    plymouth-set-default-theme ss4-nexus || true
+fi
+if which gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -f /usr/share/icons/SS4-Icons 2>/dev/null || true
+fi
+exit 0

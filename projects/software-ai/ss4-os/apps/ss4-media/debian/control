@@ -1,0 +1,12 @@
+Source: ss4-media
+Section: video
+Priority: optional
+Maintainer: Saksham Singla <saksham@ss4studios.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: ss4-media
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-gi, gir1.2-gtk-3.0, vlc
+Description: Anime and media player for SS4 OS
+ Lightweight media player with full subtitle (.ass/.srt) support and audio visualization.\n

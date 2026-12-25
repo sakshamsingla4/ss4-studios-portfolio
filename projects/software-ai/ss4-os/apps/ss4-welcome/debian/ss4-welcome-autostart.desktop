@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=SS4 Welcome Autostart
+Exec=sh -c "test ! -f ~/.config/ss4-welcome-done && ss4-welcome && touch ~/.config/ss4-welcome-done"
+Terminal=false\n

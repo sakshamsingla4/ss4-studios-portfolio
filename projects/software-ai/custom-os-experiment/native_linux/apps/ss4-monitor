@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# SS4 Studios Native Hardware Telemetry Monitor
+
+if command -v htop >/dev/null 2>&1; then
+    exec xterm -title "SS4 HARDWARE TELEMETRY // REAL-TIME METRICS" \
+               -bg "#030712" -fg "#00FF66" -geometry 95x30 -e htop
+elif command -v top >/dev/null 2>&1; then
+    exec xterm -title "SS4 HARDWARE TELEMETRY // REAL-TIME METRICS" \
+               -bg "#030712" -fg "#00FF66" -geometry 90x28 -e top
+else
+    uname -a
+    uptime
+fi

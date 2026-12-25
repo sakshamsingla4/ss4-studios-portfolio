@@ -1,0 +1,9 @@
+{
+  "name": "ss4-studios-mcp-pack",
+  "displayName": "SS4 Studios Local MCP Tools Pack",
+  "version": "1.0.0",
+  "description": "Local Model Context Protocol (MCP) server for SS4 Studios: searches novel/lore files, scans Arduino/ESP32 COM ports, and scaffolds branded projects.",
+  "author": {
+    "name": "Saksham Singla (SS4 Studios)"
+  }
+}

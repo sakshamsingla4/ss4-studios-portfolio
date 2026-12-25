@@ -1,0 +1,9 @@
+{
+  "name": "ss4-studios-hooks-pack",
+  "displayName": "SS4 Studios Hooks & Guardrails Pack",
+  "version": "1.0.0",
+  "description": "Automated lifecycle hooks for SS4 Studios: API key secret blocking, branding attribution checks, and session formatting rules.",
+  "author": {
+    "name": "Saksham Singla (SS4 Studios)"
+  }
+}

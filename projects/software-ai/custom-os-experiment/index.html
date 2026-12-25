@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SS4 Studios Custom OS // Sci-Fi Zero-G Edition</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="cyan">
+
+    <!-- 120Hz Hardware Compositor Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- CRT Scanlines Overlay -->
+    <div class="scanline-overlay"></div>
+
+    <!-- Top Status HUD -->
+    <header class="top-hud">
+        <div class="hud-left">
+            <div class="hud-brand">
+                <span class="logo-glyph">⬡</span>
+                <span>SS4 STUDIOS OS</span>
+            </div>
+            <div class="hud-badge">
+                <span class="pulse-dot"></span>
+                <span>QUANTUM-RT CORE</span>
+            </div>
+            <div class="hud-badge">
+                <span>GRAVITY:</span>
+                <span id="hud-gravity" style="font-weight:bold;">ZERO-G</span>
+            </div>
+        </div>
+
+        <div class="hud-right">
+            <div class="hud-badge" title="Compositor Refresh Rate">
+                <span id="hud-fps">120 FPS</span>
+            </div>
+            <div class="hud-time" id="hud-time">00:00:00 UTC</div>
+            <button class="hud-btn" id="hud-theme-btn">THEME: CYAN</button>
+            <button class="hud-btn" id="hud-audio-btn">AUDIO: ON</button>
+        </div>
+    </header>
+
+    <!-- Zero-Gravity Window Desktop Space -->
+    <main id="desktop-space"></main>
+
+    <!-- Bottom Floating Dock -->
+    <nav class="ss4-dock">
+        <div class="ss4-dock-item" data-app="terminal" title="SS4 Command Core (Terminal)">
+            <span class="dock-icon">❯_</span>
+            <span class="dock-indicator"></span>
+        </div>
+        <div class="ss4-dock-item" data-app="telemetry" title="Orbital Telemetry & Hardware Radar">
+            <span class="dock-icon">⌖</span>
+            <span class="dock-indicator"></span>
+        </div>
+        <div class="ss4-dock-item" data-app="workspace" title="SS4 Systems Dev Workspace">
+            <span class="dock-icon">⚡</span>
+            <span class="dock-indicator"></span>
+        </div>
+        <div class="ss4-dock-item" data-app="deck" title="Zero-G Physics Control Deck">
+            <span class="dock-icon">⚙</span>
+            <span class="dock-indicator"></span>
+        </div>
+    </nav>
+
+    <!-- Cinematic Bootloader & Quantum Diagnostics -->
+    <div id="boot-overlay">
+        <div class="boot-card">
+            <div class="boot-logo-area">
+                <div class="boot-logo-glyph">⬡</div>
+                <div>
+                    <div class="boot-title">SS4 STUDIOS OPERATING SYSTEM</div>
+                    <div class="boot-sub">SCI-FI EDITION // ZERO-GRAVITY COMPOSITOR KERNEL</div>
+                </div>
+            </div>
+            <div class="boot-terminal-log" id="boot-log"></div>
+            <div class="boot-actions">
+                <button class="boot-skip-link" id="boot-skip-btn">Bypass Diagnostics [ESC]</button>
+                <button class="boot-btn hidden" id="boot-start-btn">INITIALIZE QUANTUM CORE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Scripts -->
+    <script src="js/audio.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/wm.js"></script>
+    <script src="js/apps.js"></script>
+    <script src="js/boot.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

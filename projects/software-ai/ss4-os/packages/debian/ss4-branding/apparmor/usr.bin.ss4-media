@@ -1,0 +1,20 @@
+# AppArmor profile for SS4 Media Hub
+#include <tunables/global>
+
+/usr/bin/ss4-media {
+  #include <abstractions/base>
+  #include <abstractions/audio>
+  #include <abstractions/fonts>
+  #include <abstractions/freedesktop.org>
+  #include <abstractions/python>
+
+  /usr/bin/python3 ix,
+  /usr/lib/ss4-media/** r,
+  owner @{HOME}/Videos/** r,
+  owner @{HOME}/Music/** r,
+  owner @{HOME}/Downloads/** r,
+
+  /dev/dri/** rw,
+  /dev/snd/** rw,
+  /tmp/** rwk,
+}\n

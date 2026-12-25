@@ -1,0 +1,13 @@
+Source: ss4-themed
+Section: admin
+Priority: optional
+Maintainer: Saksham Singla <saksham@ss4studios.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: ss4-themed
+Architecture: all
+Depends: ${misc:Depends}, python3, xfconf
+Description: Dynamic Realm and theme switching daemon for SS4 OS
+ Provides 1-click live Realm switching without logout, signed .ss4realm package handling,
+ and 32-bit reduced effects mode.\n

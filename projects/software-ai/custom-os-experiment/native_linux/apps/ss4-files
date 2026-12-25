@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# SS4 Studios Native File Commander
+# Browses the real Linux filesystem (disks, directories, files)
+
+TARGET_DIR="${1:-$HOME}"
+
+if command -v pcmanfm >/dev/null 2>&1; then
+    exec pcmanfm "$TARGET_DIR"
+elif command -v thunar >/dev/null 2>&1; then
+    exec thunar "$TARGET_DIR"
+elif command -v xterm >/dev/null 2>&1; then
+    exec xterm -title "SS4 FILE COMMANDER [${TARGET_DIR}]" \
+               -bg "#030712" -fg "#FFAA00" -cr "#00F3FF" \
+               -geometry 85x25 -e bash -c "ls -la --color=auto '${TARGET_DIR}'; echo ''; echo 'Type shell commands or press Enter to navigate:'; exec bash"
+else
+    ls -la "$TARGET_DIR"
+fi

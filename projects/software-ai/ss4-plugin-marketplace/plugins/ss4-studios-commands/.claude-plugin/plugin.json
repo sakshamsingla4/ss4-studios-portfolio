@@ -1,0 +1,9 @@
+{
+  "name": "ss4-studios-commands",
+  "displayName": "SS4 Studios 15-Command Quick Launch Pack",
+  "version": "1.0.0",
+  "description": "15 instant slash commands for SS4 Studios covering web novels, manhwa, Suno music, YouTube, Python/Eel, Unity, Blender, and Arduino.",
+  "author": {
+    "name": "Saksham Singla (SS4 Studios)"
+  }
+}

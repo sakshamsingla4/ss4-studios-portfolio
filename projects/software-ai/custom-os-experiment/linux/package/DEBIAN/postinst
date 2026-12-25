@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+chmod +x /usr/bin/ss4-os || true
+update-desktop-database -q /usr/share/applications || true
+
+echo "=========================================================="
+echo " [SS4 STUDIOS OS] Installation Complete!"
+echo " • Launcher installed to: /usr/bin/ss4-os"
+echo " • Desktop session added: /usr/share/xsessions/ss4-os.desktop"
+echo " • Wayland session added: /usr/share/wayland-sessions/ss4-os.desktop"
+echo " Select 'SS4 Studios OS' at your display login manager,"
+echo " or run 'ss4-os' in any terminal."
+echo "=========================================================="
+
+exit 0

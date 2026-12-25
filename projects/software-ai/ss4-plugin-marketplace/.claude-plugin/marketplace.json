@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "ss4-studios-marketplace",
+  "version": "1.0.0",
+  "description": "Official SS4 Studios Plugin Marketplace \u2014 100 Skills, 20 Subagents, Hooks, Local MCP Tools, Reference Templates, and 15 Quick Slash Commands.",
+  "owner": {
+    "name": "Saksham Singla (SS4 Studios)"
+  },
+  "plugins": [
+    {
+      "name": "ss4-studios-100-suite",
+      "source": "./plugins/ss4-studios-100-suite",
+      "description": "100 specialized skills for SS4 Studios covering creative writing, visual media, AI music, software engineering, hardware/IoT, and studio growth.",
+      "version": "3.0.0",
+      "category": "productivity",
+      "author": {
+        "name": "Saksham Singla (SS4 Studios)"
+      }
+    },
+    {
+      "name": "ss4-studios-agents-pack",
+      "source": "./plugins/ss4-studios-agents-pack",
+      "description": "Standalone 20-subagent specialist team for SS4 Studios covering novels, manhwa, AI music, Python/Eel/Unity apps, and Arduino/ESP32 hardware.",
+      "version": "1.0.0",
+      "category": "development",
+      "author": {
+        "name": "Saksham Singla (SS4 Studios)"
+      }
+    },
+    {
+      "name": "ss4-studios-hooks-pack",
+      "source": "./plugins/ss4-studios-hooks-pack",
+      "description": "Automated lifecycle hooks for SS4 Studios: API key secret blocking, branding attribution checks, and session formatting rules.",
+      "version": "1.0.0",
+      "category": "security",
+      "author": {
+        "name": "Saksham Singla (SS4 Studios)"
+      }
+    },
+    {
+      "name": "ss4-studios-mcp-pack",
+      "source": "./plugins/ss4-studios-mcp-pack",
+      "description": "Local Model Context Protocol (MCP) server for SS4 Studios: searches novel/lore files, scans Arduino/ESP32 COM ports, and scaffolds branded projects.",
+      "version": "1.0.0",
+      "category": "integration",
+      "author": {
+        "name": "Saksham Singla (SS4 Studios)"
+      }
+    },
+    {
+      "name": "ss4-studios-templates-pack",
+      "source": "./plugins/ss4-studios-templates-pack",
+      "description": "Multi-file reference guides and copy-ready code/lore templates for SS4 Studios.",
+      "version": "1.0.0",
+      "category": "creative",
+      "author": {
+        "name": "Saksham Singla (SS4 Studios)"
+      }
+    },
+    {
+      "name": "ss4-studios-commands",
+      "source": "./plugins/ss4-studios-commands",
+      "description": "15 instant slash commands for SS4 Studios covering web novels, manhwa, Suno music, YouTube, Python/Eel, Unity, Blender, and Arduino.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "author": {
+        "name": "Saksham Singla (SS4 Studios)"
+      }
+    }
+  ]
+}

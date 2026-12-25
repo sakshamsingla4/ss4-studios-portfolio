@@ -1,0 +1,19 @@
+{
+  "name": "ss4-studios-os-scifi",
+  "version": "1.0.0",
+  "description": "SS4 Studios Custom Operating System (Sci-Fi Zero-G Edition)",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8080"
+  },
+  "keywords": [
+    "zero-gravity",
+    "scifi-os",
+    "compositor",
+    "ss4-studios",
+    "physics-ui",
+    "120hz"
+  ],
+  "author": "SS4 Studios",
+  "license": "MIT"
+}

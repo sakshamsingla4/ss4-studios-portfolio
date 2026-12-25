@@ -1,0 +1,23 @@
+# Build & packaging artifacts
+output/
+build/work-*/
+*.iso
+*.squashfs
+*.deb
+*.buildinfo
+*.changes
+*.tar.gz
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Editor & OS artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db\n

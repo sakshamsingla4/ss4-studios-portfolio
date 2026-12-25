@@ -1,0 +1,23 @@
+[Icon Theme]
+Name=SS4-Icons
+Comment=SS4 OS Anime Sci-Fi Neon Icon Suite
+Inherits=Papirus-Dark,Adwaita,hicolor
+Directories=scalable/apps,scalable/places,scalable/categories
+
+[scalable/apps]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+
+[scalable/places]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+
+[scalable/categories]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512\n

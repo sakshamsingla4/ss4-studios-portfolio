@@ -1,0 +1,12 @@
+Source: ss4-settings
+Section: utils
+Priority: optional
+Maintainer: Saksham Singla <saksham@ss4studios.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: ss4-settings
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-gi, gir1.2-gtk-3.0, network-manager, pulseaudio-utils
+Description: System settings application for SS4 OS
+ Interactive settings control center for display, sound, network, realms, and updates.\n

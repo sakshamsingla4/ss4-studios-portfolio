@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SS4 Settings
+Comment=Configure display, network, sound, and themes
+Exec=ss4-settings
+Icon=ss4-settings
+Categories=Settings;HardwareSettings;
+Terminal=false\n

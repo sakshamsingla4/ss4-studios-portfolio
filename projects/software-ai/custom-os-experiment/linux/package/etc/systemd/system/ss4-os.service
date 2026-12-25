@@ -1,0 +1,15 @@
+[Unit]
+Description=SS4 Studios Custom OS Kiosk Service
+After=network.target sound.target
+
+[Service]
+Type=simple
+User=root
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/run/user/0
+ExecStart=/usr/bin/ss4-os
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target

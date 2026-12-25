@@ -1,0 +1,7 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+ss4_public.db
+ss4_public.db-shm
+ss4_public.db-wal

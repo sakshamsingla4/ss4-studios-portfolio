@@ -1,0 +1,162 @@
+/* ==============================================================================
+   SS4 OS - Nexus GTK3 Theme
+   Palette: Dark Navy (#0a0e1a, #121829), Cyan Neon (#00d4ff), Violet Neon (#7c3aed)
+   Glass panels, soft glow, sleek borders
+   ============================================================================== */
+
+@define-color bg_color #0a0e1a;
+@define-color base_color #121829;
+@define-color fg_color #e2e8f0;
+@define-color text_color #ffffff;
+@define-color selected_bg_color #00d4ff;
+@define-color selected_fg_color #0a0e1a;
+@define-color accent_color #7c3aed;
+@define-color border_color #1e293b;
+@define-color glass_panel rgba(18, 24, 41, 0.85);
+
+* {
+    font-family: "Noto Sans", sans-serif;
+    outline: none;
+    -gtk-secondary-caret-color: @selected_bg_color;
+}
+
+window {
+    background-color: @bg_color;
+    color: @fg_color;
+}
+
+/* Header Bars & Titlebars */
+headerbar {
+    background: linear-gradient(180deg, #16203a 0%, #0d1222 100%);
+    border-bottom: 1px solid #1e293b;
+    box-shadow: 0 2px 8px rgba(0, 212, 255, 0.08);
+    color: #ffffff;
+    min-height: 40px;
+    padding: 0 8px;
+}
+
+headerbar label.title {
+    font-weight: bold;
+    color: #00d4ff;
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(180deg, #1b2542 0%, #121829 100%);
+    border: 1px solid #2b395d;
+    border-radius: 6px;
+    color: #e2e8f0;
+    padding: 6px 14px;
+    transition: all 180ms ease-in-out;
+}
+
+button:hover {
+    background: linear-gradient(180deg, #24325a 0%, #16203a 100%);
+    border-color: #00d4ff;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+    color: #ffffff;
+}
+
+button:active, button:checked {
+    background: #00d4ff;
+    border-color: #00d4ff;
+    color: #0a0e1a;
+    font-weight: bold;
+}
+
+button.suggested-action {
+    background: #7c3aed;
+    border-color: #a78bfa;
+    color: #ffffff;
+}
+
+button.suggested-action:hover {
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.5);
+}
+
+/* Text Entries */
+entry {
+    background-color: #0f1526;
+    border: 1px solid #24325a;
+    border-radius: 6px;
+    color: #ffffff;
+    padding: 6px 10px;
+    transition: border-color 150ms ease;
+}
+
+entry:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.35);
+}
+
+/* Sliders & Progress Bars */
+progressbar progress {
+    background: linear-gradient(90deg, #00d4ff 0%, #7c3aed 100%);
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+}
+
+progressbar trough {
+    background-color: #121829;
+    border-radius: 4px;
+    min-height: 8px;
+}
+
+scale trough {
+    background-color: #16203a;
+    border-radius: 4px;
+}
+
+scale highlight {
+    background-color: #00d4ff;
+    border-radius: 4px;
+}
+
+scale slider {
+    background-color: #ffffff;
+    border: 2px solid #00d4ff;
+    border-radius: 50%;
+    min-width: 16px;
+    min-height: 16px;
+}
+
+/* TreeView & Lists */
+treeview {
+    background-color: #0d1222;
+    color: #e2e8f0;
+}
+
+treeview:selected {
+    background-color: #162447;
+    color: #00d4ff;
+    border-left: 3px solid #00d4ff;
+}
+
+/* Scrollbars */
+scrollbar slider {
+    background-color: #2b395d;
+    border-radius: 4px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+scrollbar slider:hover {
+    background-color: #00d4ff;
+}
+
+/* Switches */
+switch {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+switch:checked {
+    background-color: #00d4ff;
+    border-color: #00d4ff;
+}
+
+switch slider {
+    background-color: #ffffff;
+    border-radius: 50%;
+}\n

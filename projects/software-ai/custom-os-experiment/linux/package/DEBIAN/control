@@ -1,0 +1,13 @@
+Package: ss4-studios-os
+Version: 1.0.0
+Section: x11
+Priority: optional
+Architecture: amd64
+Maintainer: SS4 Studios Core Team <core@ss4studios.internal>
+Depends: bash
+Recommends: chromium | firefox-esr | python3
+Description: SS4 Studios Custom Operating System (Sci-Fi Zero-G Edition)
+ High-performance, zero-gravity operating system interface featuring
+ a 6-DOF physics window manager, spatial audio feedback engine,
+ 120Hz hardware compositor, and integrated SS4 Studios workspace tools.
+ Compatible with x86_64 and ARM64 via Wayland, X11, or direct DRM/KMS.

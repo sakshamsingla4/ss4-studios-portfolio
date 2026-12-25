@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SS4 Mascot Assistant
+Comment=Summon the desktop anime mascot companion
+Exec=ss4-mascot
+Icon=ss4-welcome
+Categories=Utility;
+Terminal=false\n

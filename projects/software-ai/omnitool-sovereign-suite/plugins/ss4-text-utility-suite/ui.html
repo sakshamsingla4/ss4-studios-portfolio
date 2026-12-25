@@ -1,0 +1,250 @@
+<div class="plugin-root" style="padding: 10px 0;">
+  <style>
+    .plugin-root { font-family: inherit; color: #E2E8F0; }
+    .plugin-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .plugin-title-box { display: flex; align-items: center; gap: 12px; }
+    .plugin-icon-lg { font-size: 28px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); border-radius: 8px; }
+    .plugin-title-box h3 { margin: 0; font-size: 1.25rem; color: #F8FAFC; }
+    .plugin-title-box p { margin: 2px 0 0; font-size: 0.85rem; color: #94A3B8; }
+    .plugin-badge-brand { font-size: 0.72rem; padding: 4px 8px; border-radius: 4px; background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.4); color: #A5B4FC; font-weight: 600; text-transform: uppercase; }
+    .plugin-tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 8px; }
+    .plugin-tab-btn { background: transparent; border: 1px solid transparent; color: #94A3B8; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; }
+    .plugin-tab-btn:hover { background: rgba(255,255,255,0.05); color: #F1F5F9; }
+    .plugin-tab-btn.active { background: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.35); color: #60A5FA; }
+    .plugin-section { display: none; }
+    .plugin-section.active { display: block; animation: fadeIn 0.2s ease-out; }
+    .plugin-textarea { width: 100%; min-height: 110px; background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px; color: #F8FAFC; font-family: 'Consolas', monospace; font-size: 0.9rem; resize: vertical; box-sizing: border-box; }
+    .plugin-textarea:focus { outline: none; border-color: #3B82F6; box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
+    .plugin-output-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+    .plugin-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .plugin-stat-card { background: rgba(30,41,59,0.5); border: 1px solid rgba(255,255,255,0.07); border-radius: 6px; padding: 10px 14px; }
+    .plugin-stat-val { font-size: 1.4rem; font-weight: 700; color: #38BDF8; }
+    .plugin-stat-lbl { font-size: 0.75rem; color: #94A3B8; text-transform: uppercase; margin-top: 2px; }
+    .plugin-field-box { background: rgba(30,41,59,0.5); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 10px; }
+    .plugin-field-lbl { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #94A3B8; font-weight: 600; margin-bottom: 6px; }
+    .plugin-field-val { width: 100%; background: rgba(15,23,42,0.8); border: 1px solid rgba(255,255,255,0.06); border-radius: 4px; padding: 8px 10px; color: #F1F5F9; font-family: 'Consolas', monospace; font-size: 0.85rem; box-sizing: border-box; }
+    .plugin-copy-btn { background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); color: #93C5FD; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
+    .plugin-copy-btn:hover { background: #3B82F6; color: #FFF; }
+  </style>
+
+  <div class="plugin-header">
+    <div class="plugin-title-box">
+      <div class="plugin-icon-lg">⚡</div>
+      <div>
+        <h3>Text & Hash PowerTools</h3>
+        <p>Official SS4 Studios Extension — Real-time multi-case transformation, cryptographic hashing & encoding</p>
+      </div>
+    </div>
+    <div class="plugin-badge-brand">SS4 Studios Plugin</div>
+  </div>
+
+  <div class="plugin-tabs">
+    <button class="plugin-tab-btn active" onclick="ss4SwitchPluginSubtab('cases')">Casing Transformations</button>
+    <button class="plugin-tab-btn" onclick="ss4SwitchPluginSubtab('hashes')">Cryptographic Hashes</button>
+    <button class="plugin-tab-btn" onclick="ss4SwitchPluginSubtab('base64')">Base64 Encode / Decode</button>
+    <button class="plugin-tab-btn" onclick="ss4SwitchPluginSubtab('stats')">Text Analytics</button>
+  </div>
+
+  <!-- Source Input Textarea -->
+  <div style="margin-bottom: 14px;">
+    <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #94A3B8; margin-bottom: 6px;">Input Text / Payload:</label>
+    <textarea id="ss4-plugin-text-input" class="plugin-textarea" placeholder="Type or paste text here to transform or hash..." oninput="ss4RunPluginProcessor()">Welcome to SS4 Studios OmniTool Sovereign Suite</textarea>
+  </div>
+
+  <!-- Subtab 1: Cases -->
+  <div id="ss4-subtab-cases" class="plugin-section active">
+    <div class="plugin-output-grid">
+      <div class="plugin-field-box">
+        <div class="plugin-field-lbl">
+          <span>UPPERCASE</span>
+          <button class="plugin-copy-btn" onclick="ss4CopyField('ss4-out-upper')">Copy</button>
+        </div>
+        <input type="text" id="ss4-out-upper" class="plugin-field-val" readonly>
+      </div>
+      <div class="plugin-field-box">
+        <div class="plugin-field-lbl">
+          <span>lowercase</span>
+          <button class="plugin-copy-btn" onclick="ss4CopyField('ss4-out-lower')">Copy</button>
+        </div>
+        <input type="text" id="ss4-out-lower" class="plugin-field-val" readonly>
+      </div>
+      <div class="plugin-field-box">
+        <div class="plugin-field-lbl">
+          <span>Title Case</span>
+          <button class="plugin-copy-btn" onclick="ss4CopyField('ss4-out-title')">Copy</button>
+        </div>
+        <input type="text" id="ss4-out-title" class="plugin-field-val" readonly>
+      </div>
+      <div class="plugin-field-box">
+        <div class="plugin-field-lbl">
+          <span>camelCase</span>
+          <button class="plugin-copy-btn" onclick="ss4CopyField('ss4-out-camel')">Copy</button>
+        </div>
+        <input type="text" id="ss4-out-camel" class="plugin-field-val" readonly>
+      </div>
+      <div class="plugin-field-box">
+        <div class="plugin-field-lbl">
+          <span>snake_case</span>
+          <button class="plugin-copy-btn" onclick="ss4CopyField('ss4-out-snake')">Copy</button>
+        </div>
+        <input type="text" id="ss4-out-snake" class="plugin-field-val" readonly>
+      </div>
+      <div class="plugin-field-box">
+        <div class="plugin-field-lbl">
+          <span>kebab-case</span>
+          <button class="plugin-copy-btn" onclick="ss4CopyField('ss4-out-kebab')">Copy</button>
+        </div>
+        <input type="text" id="ss4-out-kebab" class="plugin-field-val" readonly>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtab 2: Hashes -->
+  <div id="ss4-subtab-hashes" class="plugin-section">
+    <div class="plugin-output-grid">
+      <div class="plugin-field-box">
+        <div class="plugin-field-lbl">
+          <span>MD5 (128-bit)</span>
+          <button class="plugin-copy-btn" onclick="ss4CopyField('ss4-hash-md5')">Copy</button>
+        </div>
+        <input type="text" id="ss4-hash-md5" class="plugin-field-val" readonly>
+      </div>
+      <div class="plugin-field-box">
+        <div class="plugin-field-lbl">
+          <span>SHA-1 (160-bit)</span>
+          <button class="plugin-copy-btn" onclick="ss4CopyField('ss4-hash-sha1')">Copy</button>
+        </div>
+        <input type="text" id="ss4-hash-sha1" class="plugin-field-val" readonly>
+      </div>
+      <div class="plugin-field-box">
+        <div class="plugin-field-lbl">
+          <span>SHA-256 (256-bit Secure)</span>
+          <button class="plugin-copy-btn" onclick="ss4CopyField('ss4-hash-sha256')">Copy</button>
+        </div>
+        <input type="text" id="ss4-hash-sha256" class="plugin-field-val" readonly>
+      </div>
+      <div class="plugin-field-box">
+        <div class="plugin-field-lbl">
+          <span>SHA-512 (512-bit Military-Grade)</span>
+          <button class="plugin-copy-btn" onclick="ss4CopyField('ss4-hash-sha512')">Copy</button>
+        </div>
+        <input type="text" id="ss4-hash-sha512" class="plugin-field-val" readonly>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtab 3: Base64 -->
+  <div id="ss4-subtab-base64" class="plugin-section">
+    <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+      <button class="plugin-copy-btn" style="padding: 6px 14px; font-size: 0.85rem;" onclick="ss4Base64Encode()">Encode to Base64</button>
+      <button class="plugin-copy-btn" style="padding: 6px 14px; font-size: 0.85rem;" onclick="ss4Base64Decode()">Decode from Base64</button>
+      <button class="plugin-copy-btn" style="padding: 6px 14px; font-size: 0.85rem;" onclick="ss4CopyField('ss4-base64-out')">Copy Result</button>
+    </div>
+    <textarea id="ss4-base64-out" class="plugin-textarea" placeholder="Base64 output appears here..." readonly></textarea>
+  </div>
+
+  <!-- Subtab 4: Analytics -->
+  <div id="ss4-subtab-stats" class="plugin-section">
+    <div class="plugin-stat-row">
+      <div class="plugin-stat-card">
+        <div id="ss4-stat-words" class="plugin-stat-val">0</div>
+        <div class="plugin-stat-lbl">Words</div>
+      </div>
+      <div class="plugin-stat-card">
+        <div id="ss4-stat-chars" class="plugin-stat-val">0</div>
+        <div class="plugin-stat-lbl">Characters</div>
+      </div>
+      <div class="plugin-stat-card">
+        <div id="ss4-stat-chars-nospaces" class="plugin-stat-val">0</div>
+        <div class="plugin-stat-lbl">Chars (No Spaces)</div>
+      </div>
+      <div class="plugin-stat-card">
+        <div id="ss4-stat-lines" class="plugin-stat-val">0</div>
+        <div class="plugin-stat-lbl">Lines</div>
+      </div>
+      <div class="plugin-stat-card">
+        <div id="ss4-stat-time" class="plugin-stat-val">0s</div>
+        <div class="plugin-stat-lbl">Estimated Read Time</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function ss4SwitchPluginSubtab(tabName) {
+      document.querySelectorAll('.plugin-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.plugin-section').forEach(s => s.classList.remove('active'));
+      const activeBtn = event.currentTarget || event.target;
+      if (activeBtn) activeBtn.classList.add('active');
+      const targetSec = document.getElementById('ss4-subtab-' + tabName);
+      if (targetSec) targetSec.classList.add('active');
+    }
+
+    async function ss4RunPluginProcessor() {
+      const text = document.getElementById('ss4-plugin-text-input').value;
+
+      // 1. Client-side instant transforms
+      document.getElementById('ss4-out-upper').value = text.toUpperCase();
+      document.getElementById('ss4-out-lower').value = text.toLowerCase();
+      document.getElementById('ss4-out-title').value = text.replace(/\w\S*/g, (w) => (w.replace(/^\w/, (c) => c.toUpperCase())));
+      
+      const words = text.match(/[A-Za-z0-9]+/g) || [];
+      document.getElementById('ss4-out-camel').value = words.length > 0 ? (words[0].toLowerCase() + words.slice(1).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('')) : '';
+      document.getElementById('ss4-out-snake').value = words.map(w => w.toLowerCase()).join('_');
+      document.getElementById('ss4-out-kebab').value = words.map(w => w.toLowerCase()).join('-');
+
+      // 2. Stats
+      const allWords = text.trim() ? text.trim().split(/\s+/).length : 0;
+      document.getElementById('ss4-stat-words').innerText = allWords;
+      document.getElementById('ss4-stat-chars').innerText = text.length;
+      document.getElementById('ss4-stat-chars-nospaces').innerText = text.replace(/\s+/g, '').length;
+      document.getElementById('ss4-stat-lines').innerText = text ? text.split('\n').length : 0;
+      document.getElementById('ss4-stat-time').innerText = Math.max(1, Math.round((allWords / 200) * 60)) + 's';
+
+      // 3. Hashes via Python backend
+      if (window.eel && eel.plugin_execute) {
+        try {
+          const res = await eel.plugin_execute('ss4-text-utility-suite', 'calculate_hashes', { text: text })();
+          if (res && res.success && res.result) {
+            document.getElementById('ss4-hash-md5').value = res.result.md5 || '';
+            document.getElementById('ss4-hash-sha1').value = res.result.sha1 || '';
+            document.getElementById('ss4-hash-sha256').value = res.result.sha256 || '';
+            document.getElementById('ss4-hash-sha512').value = res.result.sha512 || '';
+          }
+        } catch(e) {}
+      }
+    }
+
+    function ss4Base64Encode() {
+      const text = document.getElementById('ss4-plugin-text-input').value;
+      try {
+        document.getElementById('ss4-base64-out').value = btoa(unescape(encodeURIComponent(text)));
+      } catch(e) {
+        document.getElementById('ss4-base64-out').value = 'Error encoding: ' + e;
+      }
+    }
+
+    function ss4Base64Decode() {
+      const text = document.getElementById('ss4-plugin-text-input').value;
+      try {
+        document.getElementById('ss4-base64-out').value = decodeURIComponent(escape(atob(text.trim())));
+      } catch(e) {
+        document.getElementById('ss4-base64-out').value = 'Error decoding: ' + e;
+      }
+    }
+
+    function ss4CopyField(elemId) {
+      const elem = document.getElementById(elemId);
+      if (elem && elem.value) {
+        navigator.clipboard.writeText(elem.value);
+        if (window.App && App.showToast) {
+          App.showToast("Copied to clipboard!");
+        } else {
+          alert("Copied: " + elem.value.substring(0, 40) + "...");
+        }
+      }
+    }
+
+    // Initial run
+    ss4RunPluginProcessor();
+  </script>
+</div>

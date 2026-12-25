@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=SS4-Nexus
+Comment=Futuristic Anime Sci-Fi GTK Theme by SS4 Studios
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=SS4-Nexus
+MetacityTheme=SS4-Nexus
+IconTheme=SS4-Icons
+CursorTheme=SS4-Nexus-Cursor\n

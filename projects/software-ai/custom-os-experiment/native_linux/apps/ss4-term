@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# SS4 Studios Native Terminal Launcher
+# Sets sci-fi cyberpunk cyan neon colors and runs native shell
+
+if command -v xterm >/dev/null 2>&1; then
+    exec xterm -title "SS4 COMMAND CORE // TERMINAL" \
+               -bg "#030712" -fg "#00F3FF" -cr "#FFAA00" \
+               -fa "Monospace" -fs 11 +sb -geometry 90x28 "$@"
+elif command -v gnome-terminal >/dev/null 2>&1; then
+    exec gnome-terminal --title="SS4 COMMAND CORE" "$@"
+else
+    exec sh "$@"
+fi

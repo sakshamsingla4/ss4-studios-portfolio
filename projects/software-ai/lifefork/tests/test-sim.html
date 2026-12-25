@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LIFEFORK 500-Card Simulation Harness</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <main class="app-main">
+    <section class="panel">
+      <h2>Phase 2: 500-Card Simulation &amp; Statistical Check</h2>
+      <p style="color:var(--text-muted);">Generates 500 synthetic cards and verifies matching, small-sample warnings, and 90% bootstrap CI coverage.</p>
+      <pre id="sim-out" class="panel panel-elevated">Running…</pre>
+    </section>
+  </main>
+  <script type="module">
+    import { findSimilarCards } from '../js/matcher.js';
+    import { aggregateByOption, bootstrapWeightedMeanCI } from '../js/stats.js';
+
+    const out = document.getElementById('sim-out');
+    const cards = Array.from({ length: 500 }, (_, i) => ({
+      id: `lf-2026-${String(i + 1).padStart(4, '0')}`,
+      status: 'active',
+      decidedAt: '2025-06',
+      situation: {
+        domain: i % 2 === 0 ? 'education' : 'career',
+        ageRange: '18-22',
+        region: { country: 'IN', type: 'small-city' },
+        goal: i % 2 === 0 ? 'Start a tech career on a budget' : 'Choose startup vs corporate job',
+        budgetRange: 'INR 20000-50000',
+        constraints: ['limited-budget']
+      },
+      options: [{ id: 'o1', label: 'Option A' }, { id: 'o2', label: 'Option B' }],
+      chosenOptionId: i % 3 === 0 ? 'o1' : 'o2',
+      outcomes: [{ checkpoint: '1m', dueAt: '2025-07', satisfaction: (i % 9) + 2, goalReached: 'partly', wouldChooseAgain: 'yes' }]
+    }));
+
+    const matches = await findSimilarCards({
+      domain: 'education',
+      goal: 'Start a tech career on a budget',
+      ageRange: '18-22',
+      budgetRange: 'INR 20000-50000',
+      regionType: 'small-city',
+      constraints: ['limited-budget']
+    }, cards);
+
+    const groups = aggregateByOption(matches);
+    const ci = bootstrapWeightedMeanCI(groups[0].individualValues.map((v) => ({ value: v, weight: 1 })));
+
+    out.textContent = JSON.stringify({
+      generatedCards: cards.length,
+      matchedEducationCards: matches.length,
+      optionGroups: groups.map((g) => ({
+        label: g.label,
+        totalCards: g.totalCards,
+        mean: g.meanSatisfaction,
+        ci90: [g.ciLow, g.ciHigh],
+        smallSample: g.smallSample
+      })),
+      bootstrapCheck: ci
+    }, null, 2);
+  </script>
+</body>
+</html>

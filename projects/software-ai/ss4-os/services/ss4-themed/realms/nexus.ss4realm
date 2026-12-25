@@ -1,0 +1,10 @@
+# SS4 Realm Definition Package: Nexus
+ID=nexus
+NAME="Nexus"
+STYLE="Futuristic Jarvis-style sci-fi"
+BG_COLOR="#0a0e1a"
+ACCENT_COLOR="#00d4ff"
+SECONDARY_COLOR="#7c3aed"
+SOUND_AESTHETIC="Electronic crystal chimes, smooth glow animations"
+MASCOT_OUTFIT="Nexus Cyber Pilot Jacket"
+SIGNATURE="SS4_OFFICIAL_SIGNATURE_VERIFIED_2026"\n

@@ -1,0 +1,13 @@
+Source: ss4-branding
+Section: misc
+Priority: optional
+Maintainer: Saksham Singla <saksham@ss4studios.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: ss4-branding
+Architecture: all
+Depends: ${misc:Depends}, fonts-noto, papirus-icon-theme, plymouth
+Description: SS4 OS anime sci-fi branding and aesthetics
+ Contains GRUB themes, Plymouth boot animations, LightDM styling, GTK3/4 themes,
+ soundscapes, icon definitions, and desktop wallpapers for SS4 OS.\n

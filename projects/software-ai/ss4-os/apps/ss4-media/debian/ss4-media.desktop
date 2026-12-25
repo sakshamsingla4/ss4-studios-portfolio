@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SS4 Media Hub
+Comment=Play anime videos and soundtracks with subtitles
+Exec=ss4-media
+Icon=ss4-media
+Categories=AudioVideo;Player;
+Terminal=false\n

@@ -1,0 +1,12 @@
+Source: ss4-manga
+Section: graphics
+Priority: optional
+Maintainer: Saksham Singla <saksham@ss4studios.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: ss4-manga
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-gi, gir1.2-gtk-3.0, unrar-free
+Description: Anime comic and manga reader for SS4 OS
+ Built-in viewer supporting CBZ/CBR/PDF with authentic right-to-left reading mode.\n

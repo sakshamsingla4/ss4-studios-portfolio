@@ -1,0 +1,10 @@
+# SS4 Realm Definition Package: Arcane
+ID=arcane
+NAME="Arcane"
+STYLE="Fantasy RPG system world"
+BG_COLOR="#0d1b2a"
+ACCENT_COLOR="#f59e0b"
+SECONDARY_COLOR="#1d4ed8"
+SOUND_AESTHETIC="Magic chime fanfares, runic hum"
+MASCOT_OUTFIT="Arcane Mage Robes with Gold Trim"
+SIGNATURE="SS4_OFFICIAL_SIGNATURE_VERIFIED_2026"\n

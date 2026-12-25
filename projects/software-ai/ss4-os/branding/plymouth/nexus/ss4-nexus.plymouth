@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=SS4 Nexus Boot Splash
+Description=Futuristic anime sci-fi boot splash with neon pulse
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/ss4-nexus
+ScriptFile=/usr/share/plymouth/themes/ss4-nexus/ss4-nexus.script\n

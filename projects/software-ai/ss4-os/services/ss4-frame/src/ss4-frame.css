@@ -1,0 +1,22 @@
+/* ss4-frame styling */
+.ss4-card {
+    background: rgba(10, 14, 26, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 16px;
+    color: #ffffff;
+    font-family: 'Noto Sans', sans-serif;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    transition: all 250ms ease;
+}
+.ss4-card:hover {
+    border-color: #00d4ff;
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.35);
+}
+.ss4-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ss4-card-title { font-size: 13px; font-weight: bold; color: #94a3b8; text-transform: uppercase; }
+.ss4-card-value { font-size: 32px; font-weight: 900; color: #00d4ff; }
+.ss4-card-unit { font-size: 14px; color: #64748b; margin-left: 4px; }
+.ss4-progress-bar { background: #16203a; border-radius: 4px; height: 6px; margin-top: 10px; overflow: hidden; }
+.ss4-progress-fill { background: linear-gradient(90deg, #00d4ff, #7c3aed); height: 100%; }\n

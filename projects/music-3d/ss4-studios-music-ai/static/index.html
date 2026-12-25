@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SS4 Studios — AI Music Generator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">SS4</div>
+        <div>
+          <h1>SS4 Studios</h1>
+          <p class="subtitle">AI Music &amp; Visuals Studio · Powered by ACE-Step &amp; FLUX</p>
+        </div>
+      </div>
+
+      <nav class="studio-nav">
+        <button class="nav-pill active" id="navMusic">Music Studio</button>
+        <button class="nav-pill" id="navVisuals">Visuals Studio</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <input
+          type="password"
+          id="hfTokenInput"
+          class="token-input"
+          placeholder="Optional HF Token (for extra ZeroGPU quota)"
+          title="Paste a free Hugging Face Read token (hf_...) if public ZeroGPU quota is busy"
+        />
+        <label class="toggle-pill" title="Use built-in local synth instead of waiting in the Hugging Face cloud queue">
+          <input type="checkbox" id="demoModeToggle" />
+          <span class="pill-dot"></span>
+          <span>Instant Demo Mode</span>
+        </label>
+        <div class="cloud-badge" id="cloudStatus">
+          <span class="status-dot"></span>
+          <span>ACE-Step v1.5 Cloud</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left: Song Creator (Music Studio) -->
+      <section class="creator-panel" id="musicStudioView">
+        <div class="persona-bar">
+          <span class="chips-label">Artist Persona:</span>
+          <select id="personaSelect" class="select-input">
+            <option value="">None (Default)</option>
+          </select>
+          <button type="button" class="mini-btn del hidden" id="deletePersonaBtn" title="Delete selected persona">✕</button>
+        </div>
+
+        <div class="mode-tabs" role="tablist">
+          <button class="tab-btn active" data-mode="simple" id="tabSimple">Simple Mode</button>
+          <button class="tab-btn" data-mode="custom" id="tabCustom">Custom Mode</button>
+          <button class="tab-btn" data-mode="remix" id="tabRemix">Upload / Remix</button>
+        </div>
+
+        <!-- Simple Mode -->
+        <div class="mode-pane active" id="paneSimple">
+          <div class="field-group">
+            <label for="simpleDesc">Song Description</label>
+            <input
+              type="text"
+              id="simpleDesc"
+              class="text-input"
+              placeholder="e.g. Dreamy midnight synthwave with warm analog bass and nostalgic arps"
+            />
+          </div>
+
+          <div class="chips-row">
+            <span class="chips-label">Try:</span>
+            <button type="button" class="chip" data-prompt="Upbeat neon synthwave, 80s retro, driving bassline">Neon Synthwave</button>
+            <button type="button" class="chip" data-prompt="Chill lo-fi hip hop beats, dusty vinyl, warm Rhodes piano">Lo-Fi Chill</button>
+            <button type="button" class="chip" data-prompt="Emotional indie pop rock, electric guitar, soaring chorus">Indie Pop</button>
+            <button type="button" class="chip" data-prompt="Dark cinematic trap, heavy 808s, atmospheric pads">Dark Trap</button>
+          </div>
+        </div>
+
+        <!-- Custom Mode -->
+        <div class="mode-pane" id="paneCustom">
+          <div class="field-group">
+            <label for="customTitle">Track Title <span class="muted">(optional)</span></label>
+            <input type="text" id="customTitle" class="text-input" placeholder="Midnight Overdrive" />
+          </div>
+
+          <div class="field-group">
+            <label for="customTags">Style / Genre Tags</label>
+            <input
+              type="text"
+              id="customTags"
+              class="text-input"
+              value="funk, pop, soul, melodic guitar, groovy bass, energetic"
+              placeholder="synthpop, female vocals, dreamy, 120 BPM, reverb"
+            />
+          </div>
+
+          <div class="sliders-grid">
+            <div class="field-group">
+              <div class="slider-header">
+                <label for="bpmSlider">Tempo (BPM)</label>
+                <span class="slider-val" id="bpmValue">110 BPM</span>
+              </div>
+              <input type="range" id="bpmSlider" min="60" max="180" value="110" />
+            </div>
+
+            <div class="field-group">
+              <div class="slider-header">
+                <label for="durationSlider">Duration</label>
+                <span class="slider-val" id="durationValue">30s</span>
+              </div>
+              <input type="range" id="durationSlider" min="10" max="120" step="5" value="30" />
+            </div>
+          </div>
+
+          <div class="field-group" id="lyricsGroup">
+            <div class="lyrics-header">
+              <label for="customLyrics">Lyrics <span class="muted">(supports [verse], [chorus], [bridge])</span></label>
+              <div class="lyric-tags">
+                <button type="button" class="tag-insert" data-tag="[verse]">+ [verse]</button>
+                <button type="button" class="tag-insert" data-tag="[chorus]">+ [chorus]</button>
+                <button type="button" class="tag-insert" data-tag="[bridge]">+ [bridge]</button>
+                <button type="button" class="tag-insert" data-tag="[outro]">+ [outro]</button>
+              </div>
+            </div>
+            <textarea id="customLyrics" class="lyrics-input" rows="8">[verse]
+Neon lights they flicker bright
+City hums in dead of night
+Rhythms pulse through concrete veins
+Lost in echoes of refrains
+
+[chorus]
+Turn it up and let it flow
+Feel the fire let it grow
+In this rhythm we belong
+SS4 singing out our song
+
+[bridge]
+Voices blend in harmony
+Beneath the midnight electric sky</textarea>
+          </div>
+        </div>
+
+        <!-- Upload / Remix Mode -->
+        <div class="mode-pane" id="paneRemix">
+          <div class="field-group">
+            <label for="remixFile">Upload Reference Melody / Beat (WAV or MP3)</label>
+            <input type="file" id="remixFile" accept=".wav,.mp3,audio/*" class="text-input" />
+          </div>
+          <div class="field-group">
+            <label for="remixPrompt">New Style / Remix Prompt</label>
+            <input type="text" id="remixPrompt" class="text-input" value="cyberpunk synthwave, punchy drums, warm analog bass" />
+          </div>
+          <div class="sliders-grid">
+            <div class="field-group">
+              <div class="slider-header">
+                <label for="remixStrength">Remix Blend</label>
+                <span class="slider-val" id="remixStrengthVal">72%</span>
+              </div>
+              <input type="range" id="remixStrength" min="25" max="90" value="72" />
+            </div>
+            <div class="field-group">
+              <div class="slider-header">
+                <label for="remixBpm">Tempo (BPM)</label>
+                <span class="slider-val" id="remixBpmVal">110 BPM</span>
+              </div>
+              <input type="range" id="remixBpm" min="60" max="180" value="110" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="remixLyrics">Optional Remix Lyrics</label>
+            <textarea id="remixLyrics" class="lyrics-input" rows="4" placeholder="Leave blank for instrumental remix, or enter [verse] / [chorus] lyrics..."></textarea>
+          </div>
+        </div>
+
+        <!-- Shared Controls -->
+        <div class="shared-controls">
+          <label class="switch-row">
+            <input type="checkbox" id="instrumentalToggle" />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span>Instrumental Only <span class="muted">(no vocals)</span></span>
+          </label>
+
+          <button id="generateBtn" class="generate-btn">
+            <span class="btn-icon">✦</span>
+            <span>Generate Track</span>
+          </button>
+        </div>
+
+        <!-- Generation Status -->
+        <div class="status-card hidden" id="statusCard">
+          <div class="status-top">
+            <span id="statusStage">Initializing...</span>
+            <span id="statusElapsed" class="muted">0.0s</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="statusProgress" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Left (Alt): Visuals Studio -->
+      <section class="creator-panel hidden" id="visualsStudioView">
+        <div class="visuals-header">
+          <div>
+            <h2>SS4 Studios Visuals</h2>
+            <p class="muted" style="font-size: 12px;">Cover Art, Beat-Reactive Lyric Videos &amp; AI Video Clips</p>
+          </div>
+          <select id="visualTrackSelect" class="select-input" title="Select a track from your library"></select>
+        </div>
+
+        <div class="mode-tabs" role="tablist">
+          <button class="tab-btn active" data-vmode="cover_art" id="vTabCover">Cover Art (1:1)</button>
+          <button class="tab-btn" data-vmode="lyric_video" id="vTabLyric">Lyric Video</button>
+          <button class="tab-btn" data-vmode="ai_video" id="vTabVideo">AI Video Clip</button>
+        </div>
+
+        <div class="field-group">
+          <label for="visualPrompt">Visual Scene / Art Prompt</label>
+          <input
+            type="text"
+            id="visualPrompt"
+            class="text-input"
+            placeholder="e.g. Cyberpunk neon city skyline in rain, glowing purple reflections, cinematic"
+          />
+        </div>
+
+        <!-- Aspect Ratio (for Lyric Video & AI Video Clip) -->
+        <div class="sliders-grid hidden" id="aspectRow">
+          <div class="field-group">
+            <label for="visualAspect">Aspect Ratio</label>
+            <select id="visualAspect" class="select-input">
+              <option value="16:9">16:9 YouTube / Widescreen</option>
+              <option value="9:16">9:16 Shorts / Reels / TikTok</option>
+            </select>
+          </div>
+          <div class="field-group hidden" id="clipDurGroup">
+            <div class="slider-header">
+              <label for="clipDurSlider">AI Clip Length</label>
+              <span class="slider-val" id="clipDurValue">6s</span>
+            </div>
+            <input type="range" id="clipDurSlider" min="5" max="15" step="1" value="6" />
+          </div>
+        </div>
+
+        <!-- Lyric Styling (for Lyric Video & AI Video Clip) -->
+        <div class="lyric-style-grid hidden" id="lyricStyleRow">
+          <div class="field-group">
+            <label for="visualFont">Font</label>
+            <select id="visualFont" class="select-input">
+              <option value="Arial">Arial Bold</option>
+              <option value="Impact">Impact</option>
+              <option value="Georgia">Georgia Serif</option>
+              <option value="Courier New">Courier Mono</option>
+              <option value="Segoe UI">Segoe UI</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="visualPos">Position</label>
+            <select id="visualPos" class="select-input">
+              <option value="bottom">Bottom</option>
+              <option value="center">Center</option>
+              <option value="top">Top</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="visualColor">Text Color</label>
+            <input type="color" id="visualColor" class="color-input" value="#ffffff" />
+          </div>
+        </div>
+
+        <div class="field-group hidden" id="visualLyricsGroup">
+          <label for="visualLyrics">Synced Lyrics</label>
+          <textarea id="visualLyrics" class="lyrics-input" rows="4" placeholder="Lyrics from your selected track..."></textarea>
+        </div>
+
+        <div class="shared-controls">
+          <label class="switch-row hidden" id="extendTimelineRow">
+            <input type="checkbox" id="extendTimelineToggle" checked />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span>Extend Clip to Full Song <span class="muted">(boomerang loop)</span></span>
+          </label>
+          <span></span>
+          <button id="generateVisualBtn" class="generate-btn">
+            <span class="btn-icon">🎬</span>
+            <span>Render Visual MP4</span>
+          </button>
+        </div>
+
+        <div class="status-card hidden" id="visualStatusCard">
+          <div class="status-top">
+            <span id="visualStatusStage">Initializing...</span>
+            <span id="visualStatusElapsed" class="muted">0.0s</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="visualStatusProgress" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Live MP4 Video Preview Player -->
+        <div class="video-preview-card hidden" id="videoPreviewCard">
+          <div class="preview-header">
+            <span id="previewTitle">Rendered Visual</span>
+            <a id="downloadVisualBtn" class="dl-btn" href="#" download>Download Video (MP4)</a>
+          </div>
+          <video id="visualVideoEl" class="video-player" controls playsinline></video>
+        </div>
+      </section>
+
+      <!-- Right: Track Library Sidebar -->
+      <aside class="library-panel">
+        <div class="library-header">
+          <h2>Track Library</h2>
+          <span class="track-count" id="trackCount">0 tracks</span>
+        </div>
+        <div class="track-list" id="trackList">
+          <div class="empty-state">
+            <p>No tracks yet.</p>
+            <p class="muted">Describe a song or switch to Custom Mode to create your first track.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Interactive Audio Player -->
+    <footer class="player-bar" id="playerBar">
+      <div class="player-meta">
+        <div class="cover-art" id="playerArt">♪</div>
+        <div class="meta-text">
+          <div class="player-title" id="playerTitle">Select a track to play</div>
+          <div class="player-sub" id="playerSub">SS4 Studios Audio Engine</div>
+        </div>
+      </div>
+
+      <div class="player-center">
+        <div class="transport-controls">
+          <button class="icon-btn" id="skipBackBtn" title="Back 5s">-5s</button>
+          <button class="play-btn" id="playPauseBtn" title="Play / Pause" disabled>▶</button>
+          <button class="icon-btn" id="skipFwdBtn" title="Forward 5s">+5s</button>
+        </div>
+        <div class="scrubber-row">
+          <span class="time-label" id="currentTime">0:00</span>
+          <div class="waveform-wrap" id="waveformWrap" title="Click or drag to scrub">
+            <canvas id="waveformCanvas" width="520" height="36"></canvas>
+          </div>
+          <span class="time-label" id="totalTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-actions">
+        <div class="volume-wrap">
+          <span class="vol-icon">🔊</span>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.02" value="0.9" />
+        </div>
+        <a id="downloadWavBtn" class="dl-btn disabled" href="#" download>WAV</a>
+        <a id="downloadMp3Btn" class="dl-btn secondary disabled" href="#" download>MP3</a>
+      </div>
+
+      <audio id="audioEl" preload="metadata"></audio>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="editLyricsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edit Lyrics (Section Repaint)</h3>
+        <button type="button" class="mini-btn del" id="closeEditModal">✕</button>
+      </div>
+      <p class="muted" style="font-size: 12px; margin-bottom: 12px;" id="editModalTrackName">Track</p>
+      <div class="sliders-grid">
+        <div class="field-group">
+          <label for="editStartSec">Start Timestamp (sec)</label>
+          <input type="number" id="editStartSec" class="text-input" min="0" step="0.5" value="0" />
+        </div>
+        <div class="field-group">
+          <label for="editEndSec">End Timestamp (sec)</label>
+          <input type="number" id="editEndSec" class="text-input" min="1" step="0.5" value="15" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="editLyricsText">New Section Lyrics</label>
+        <textarea id="editLyricsText" class="lyrics-input" rows="6"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="generate-btn" id="submitEditLyricsBtn">Regenerate Section</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

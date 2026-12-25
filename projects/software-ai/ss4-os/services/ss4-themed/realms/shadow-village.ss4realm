@@ -1,0 +1,10 @@
+# SS4 Realm Definition Package: Shadow Village
+ID=shadow-village
+NAME="Shadow Village"
+STYLE="Dark action anime ninja world"
+BG_COLOR="#0f0f14"
+ACCENT_COLOR="#dc2626"
+SECONDARY_COLOR="#e2e8f0"
+SOUND_AESTHETIC="Taiko drums, wind, sharp slash transitions"
+MASCOT_OUTFIT="Shadow Shinobi Cloak"
+SIGNATURE="SS4_OFFICIAL_SIGNATURE_VERIFIED_2026"\n

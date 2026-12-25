@@ -1,0 +1,9 @@
+branding/grub/* usr/share/grub/themes/ss4-os/
+branding/plymouth/nexus/* usr/share/plymouth/themes/ss4-nexus/
+branding/lightdm/lightdm-gtk-greeter.conf etc/lightdm/
+shell/stage-a/gtk-theme/* usr/share/themes/SS4-Nexus/
+branding/icons/* usr/share/icons/SS4-Icons/
+branding/cursors/nexus/* usr/share/icons/SS4-Nexus-Cursor/
+branding/sounds/nexus/* usr/share/sounds/SS4-Nexus/
+branding/fonts/ss4-fontconfig.conf etc/fonts/conf.d/99-ss4.conf
+branding/wallpapers/nexus/* usr/share/ss4-os/wallpapers/nexus/\n

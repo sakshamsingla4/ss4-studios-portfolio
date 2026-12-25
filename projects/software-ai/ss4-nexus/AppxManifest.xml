@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <Identity
+    Name="SS4Studios.SS4NEXUS"
+    Publisher="CN=SS4Studios"
+    Version="1.0.0.0"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>SS4 NEXUS</DisplayName>
+    <PublisherDisplayName>SS4 Studios</PublisherDisplayName>
+    <Logo>assets\icon.png</Logo>
+    <Description>SS4 NEXUS — Ultimate Desktop Intelligence Suite. One System. Infinite Possibilities.</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate" />
+  </Resources>
+
+  <Applications>
+    <Application Id="SS4NEXUS" Executable="SS4_NEXUS.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="SS4 NEXUS"
+        Description="SS4 NEXUS Desktop Super-Application"
+        BackgroundColor="#080d1a"
+        Square150x150Logo="assets\icon.png"
+        Square44x44Logo="assets\icon.png">
+        <uap:DefaultTile Wide310x150Logo="assets\icon.png" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

@@ -1,0 +1,13 @@
+{
+  "id": "ss4-text-utility-suite",
+  "name": "Text & Hash PowerTools",
+  "version": "1.0.0",
+  "author": "SS4 Studios",
+  "website": "https://ss4studios.com",
+  "description": "Multi-casing text transformation, cryptographic hashes (MD5, SHA256), Base64 encoder/decoder, and real-time word analytics.",
+  "icon": "⚡",
+  "category": "Productivity",
+  "entry_ui": "ui.html",
+  "entry_backend": "backend.py",
+  "enabled": true
+}
