@@ -30,7 +30,9 @@ The [downloadable demo ZIP](downloads/ss4-zero-g-desktop-simulation.zip) contain
 the browser simulation's source files; extract it and serve the folder over
 HTTP to run it. It is not a bootable operating system. This repository does not
 currently contain ready-to-install desktop app packages; other software entries
-are source code with setup notes, not downloadable installers.
+are source code with setup notes, not downloadable installers. Project-card
+source ZIPs package each project folder for download; they are source archives,
+not prebuilt executable apps.
 
 Official links supplied by Saksham:
 
