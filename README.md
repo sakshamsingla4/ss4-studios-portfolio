@@ -24,6 +24,14 @@ each project README and its licensing before making this repository public.
 Never commit a real `.env`, API key, signing certificate, database dump, or
 personal file. The root `.gitignore` blocks common secret and build artifacts.
 
+The Zero-G OS Experiment has a browser simulation at
+<https://sakshamsingla4.github.io/ss4-studios-portfolio/projects/software-ai/custom-os-experiment/>.
+The [downloadable demo ZIP](downloads/ss4-zero-g-desktop-simulation.zip) contains
+the browser simulation's source files; extract it and serve the folder over
+HTTP to run it. It is not a bootable operating system. This repository does not
+currently contain ready-to-install desktop app packages; other software entries
+are source code with setup notes, not downloadable installers.
+
 Official links supplied by Saksham:
 
 - YouTube: <https://youtube.com/@ss4studios>

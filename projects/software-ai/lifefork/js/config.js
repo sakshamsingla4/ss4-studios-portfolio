@@ -82,6 +82,6 @@ export const CONFIG = {
   },
   admin: {
     // Add your admin Gmail address(es) here, e.g. ['you@gmail.com']
-    adminEmails: ['singlabsaksham2014@gmail.com']
+    adminEmails: []
   }
 };

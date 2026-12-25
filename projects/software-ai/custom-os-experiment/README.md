@@ -71,3 +71,10 @@ ss4-os
 No bootable kernel, ISO, Debian package, or other generated distribution is part
 of this source snapshot. Review the build scripts and test in a disposable VM
 before producing or installing system images.
+
+The web desktop simulation is available at
+<https://sakshamsingla4.github.io/ss4-studios-portfolio/projects/software-ai/custom-os-experiment/>.
+This browser simulation is not an installable or bootable operating system.
+Download the simulation's source ZIP from
+<https://sakshamsingla4.github.io/ss4-studios-portfolio/downloads/ss4-zero-g-desktop-simulation.zip>,
+extract it, and serve the extracted folder over HTTP to run it locally.

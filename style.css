@@ -174,8 +174,9 @@ h1 span, h2 span { color: var(--muted); }
 .project-summary { min-height: 54px; margin-bottom: 16px; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
 .tag-list span { padding: 4px 7px; border-radius: 3px; background: rgba(255,255,255,.055); color: #b6bed0; font: 9px var(--mono); }
-.card-footer { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 17px; padding-top: 12px; border-top: 1px solid var(--line); }
+.card-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; margin-top: 17px; padding-top: 12px; border-top: 1px solid var(--line); }
 .creator-credit { color: #768198; font-size: 9px; }
+.card-links { display: flex; flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 .card-footer a { color: var(--cyan); font-size: 10px; font-weight: 800; text-decoration: none; white-space: nowrap; }
 .card-footer a:hover { color: #a8ffff; }
 .empty-state { padding: 24px; border: 1px dashed var(--line); border-radius: 5px; color: var(--muted); font-size: 13px; text-align: center; }
