@@ -12,8 +12,9 @@ From this directory, run:
 py -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. Project cards use paths relative to `index.html`;
-the category filters work without a backend.
+Open `http://localhost:8000/`. Software and music project cards link to their
+source folders on GitHub; the novel cards link to their WebNovel pages. The
+category filters work without a backend.
 
 ## Project staging and privacy
 
