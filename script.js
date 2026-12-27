@@ -90,10 +90,13 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMo
 const sky = document.querySelector('#stars');
 const pen = sky && sky.getContext('2d');
 if (pen) {
-  const stars = Array.from({ length: 160 }, () => ({ x: Math.random() - 0.5, y: Math.random() - 0.5, z: Math.random() }));
+  const isLowPower = window.innerWidth < 768 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  const starCount = isLowPower ? 70 : 160;
+  const stars = Array.from({ length: starCount }, () => ({ x: Math.random() - 0.5, y: Math.random() - 0.5, z: Math.random() }));
   let w = 0;
   let h = 0;
   const paint = () => {
+    if (document.hidden) return;
     pen.clearRect(0, 0, w, h);
     for (const star of stars) {
       if (!reduceMotion) star.z -= 0.0006;
@@ -114,6 +117,9 @@ if (pen) {
     if (reduceMotion) paint();
   };
   window.addEventListener('resize', size);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !reduceMotion) paint();
+  });
   size();
   if (!reduceMotion) paint();
 }
